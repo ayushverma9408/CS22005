@@ -1,30 +1,37 @@
-'''
-Question 5: Count the frequency of words and characters in a text string.
-'''
+"""
+Q5: Count word and character frequencies in a text string.
+Word counting ignores surrounding punctuation and letter case.
+Character counting ignores whitespace but includes punctuation.
+"""
 
-text = input("Enter a text string: ")
+from collections import Counter
+import string
 
-words = text.lower().split()
-word_frequency = {}
 
-for word in words:
-    if word in word_frequency:
-        word_frequency[word] += 1
-    else:
-        word_frequency[word] = 1
+def main():
+    text = input("Enter a text string: ")
+    lower_text = text.lower()
 
-character_frequency = {}
-for char in text.lower():
-    if not char.isspace():
-        if char in character_frequency:
-            character_frequency[char] += 1
-        else:
-            character_frequency[char] = 1
+    # Remove punctuation from the beginning/end of each word.
+    words = [
+        word.strip(string.punctuation)
+        for word in lower_text.split()
+    ]
+    words = [word for word in words if word]
 
-print("\nWord Frequency:")
-for word, count in word_frequency.items():
-    print(word, ":", count)
+    word_frequency = Counter(words)
+    character_frequency = Counter(
+        char for char in lower_text if not char.isspace()
+    )
 
-print("\nCharacter Frequency:")
-for char, count in character_frequency.items():
-    print(char, ":", count)
+    print("\nWord Frequency:")
+    for word, count in sorted(word_frequency.items()):
+        print(word, ":", count)
+
+    print("\nCharacter Frequency:")
+    for char, count in sorted(character_frequency.items()):
+        print(repr(char), ":", count)
+
+
+if __name__ == "__main__":
+    main()
