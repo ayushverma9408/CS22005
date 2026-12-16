@@ -1,44 +1,70 @@
 # Lab 8 — Numerical Minimization
 
-This teaching group contains Question 15 from the compiled experiment sheet.
+This lab contains Question 15.
 
 ## Program
 
 | Question | File | Main concepts |
 |---|---|---|
-| 15 | `15-numerical-minimization.py` | Objective functions, optimization, numerical minimization |
+| 15 | [15-numerical-minimization.py](15-numerical-minimization.py) | Objective function, initial guess, numerical optimization |
 
-The program minimizes:
-
-```text
-f(x, y) = (x - 2)^2 + (y - 2)^2
-```
-
-The theoretical minimum is 0 at (2, 2).
-
-## Dependency
+## Install and run
 
 ```bash
 python -m pip install scipy
-```
-
-## How to run
-
-```bash
 python "Lab 8/15-numerical-minimization.py"
 ```
 
-## Concepts to understand
+## Understand the function
 
-- An **objective function** is the function an optimization algorithm tries to minimize or maximize.
-- An **initial guess** is the starting point for an iterative numerical method.
-- An optimizer returns an estimated solution and information about the optimization process.
-- Numerical optimization can depend on the initial guess and the shape of the function.
+The program minimizes:
 
-## Viva preparation
+[
+f(x,y)=(x-2)^2+(y-2)^2
+]
+
+Each squared term is non-negative. Both become zero at (x=2) and (y=2). Therefore:
+
+[
+f(2,2)=0
+]
+
+This is the global minimum for this particular function.
+
+## How the code works
+
+1. The function `f(v)` receives the variables together in a list/array-like object.
+2. It unpacks the two values into `x` and `y`.
+3. `initial_guess = [0, 0]` tells the optimizer where to begin searching.
+4. `minimize(f, initial_guess)` runs SciPy's numerical optimization routine.
+5. The result contains the point found (`result.x`), function value (`result.fun`), success flag and a status message.
+
+Always inspect `result.success` and `result.message`; do not assume every optimization run has converged.
+
+## Important concepts
+
+- **Objective function:** quantity to minimize or maximize.
+- **Initial guess:** starting point for an iterative method.
+- **Local minimum:** no nearby point has a smaller function value.
+- **Global minimum:** smallest value over the entire allowed domain.
+- **Constraint:** restriction on the values variables may take.
+
+An optimizer can find a local minimum rather than a global one for complicated functions. The present function is a simple convex quadratic, so its global minimum is easy to verify mathematically.
+
+## Common mistakes
+
+- Passing separate variables when the optimizer expects one vector argument.
+- Printing the result without checking whether optimization succeeded.
+- Assuming every function has only one minimum.
+- Forgetting to define bounds or constraints when the question requires them.
+
+## Viva questions
 
 1. What is optimization?
 2. What is an objective function?
-3. Why does the minimization routine need an initial guess?
-4. What is the difference between a local and global minimum?
-5. How can you verify the result for this particular quadratic function?
+3. Why is an initial guess needed?
+4. Differentiate local and global minima.
+5. What does `result.x` contain?
+6. What does `result.fun` contain?
+7. Why should `result.success` be checked?
+8. Why is the minimum of this function zero?
