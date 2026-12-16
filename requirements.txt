@@ -1,6 +1,6 @@
 # Core scientific and data-visualization libraries
 numpy
-scipy
+scipy>=1.15
 matplotlib
 pandas
 seaborn
