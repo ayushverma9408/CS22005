@@ -1,52 +1,101 @@
+"""
+Q10: Perform matrix operations using nested Python lists and loops.
+No third-party library is required.
+"""
+
+
 def read_matrix(name):
-    r = int(input(f"Enter rows in Matrix {name}: "))
-    c = int(input(f"Enter columns in Matrix {name}: "))
-    if r <= 0 or c <= 0:
+    """Read a rectangular integer matrix as a list of lists."""
+    try:
+        rows = int(input(f"Enter rows in Matrix {name}: "))
+        cols = int(input(f"Enter columns in Matrix {name}: "))
+    except ValueError:
+        raise ValueError("Rows and columns must be whole numbers.")
+
+    if rows <= 0 or cols <= 0:
         raise ValueError("Matrix dimensions must be positive.")
 
-    print(f"Enter Matrix {name} row-wise:")
-    a = []
-    for i in range(r):
-        row = list(map(int, input().split()))
-        if len(row) != c:
-            raise ValueError(f"Each row of Matrix {name} must contain {c} values.")
-        a.append(row)
-    return a
+    matrix = []
+    print(f"Enter Matrix {name} row-wise (separate values with spaces):")
+    for i in range(rows):
+        try:
+            row = list(map(int, input(f"Row {i + 1}: ").split()))
+        except ValueError:
+            raise ValueError("Matrix entries must be whole numbers.")
+
+        if len(row) != cols:
+            raise ValueError(f"Row {i + 1} must contain exactly {cols} values.")
+        matrix.append(row)
+
+    return matrix
 
 
-def transpose(a):
-    return [[a[i][j] for i in range(len(a))] for j in range(len(a[0]))]
+def transpose(matrix):
+    """Turn rows into columns."""
+    return [
+        [matrix[i][j] for i in range(len(matrix))]
+        for j in range(len(matrix[0]))
+    ]
 
 
-a = read_matrix("A")
-b = read_matrix("B")
+def add_matrices(a, b):
+    rows, cols = len(a), len(a[0])
+    return [
+        [a[i][j] + b[i][j] for j in range(cols)]
+        for i in range(rows)
+    ]
 
-print("\nMatrix A:", a)
-print("Matrix B:", b)
 
-if len(a) == len(b) and len(a[0]) == len(b[0]):
-    r, c = len(a), len(a[0])
-    add = [[a[i][j] + b[i][j] for j in range(c)] for i in range(r)]
-    sub = [[a[i][j] - b[i][j] for j in range(c)] for i in range(r)]
-    print("\nAddition:", add)
-    print("Subtraction (A - B):", sub)
-else:
-    print("\nAddition and subtraction require matrices of the same order.")
+def subtract_matrices(a, b):
+    rows, cols = len(a), len(a[0])
+    return [
+        [a[i][j] - b[i][j] for j in range(cols)]
+        for i in range(rows)
+    ]
 
-if len(a[0]) == len(b):
-    r, c, k = len(a), len(b[0]), len(b)
-    mul = []
-    for i in range(r):
+
+def multiply_matrices(a, b):
+    """Multiply A (r x k) by B (k x c) using three loops."""
+    rows, common, cols = len(a), len(b), len(b[0])
+    result = []
+
+    for i in range(rows):
         row = []
-        for j in range(c):
+        for j in range(cols):
             total = 0
-            for p in range(k):
-                total += a[i][p] * b[p][j]
+            for k in range(common):
+                total += a[i][k] * b[k][j]
             row.append(total)
-        mul.append(row)
-    print("\nMultiplication (A x B):", mul)
-else:
-    print("\nMultiplication is not possible: columns of A must equal rows of B.")
+        result.append(row)
 
-print("\nTranspose of A:", transpose(a))
-print("Transpose of B:", transpose(b))
+    return result
+
+
+def main():
+    try:
+        a = read_matrix("A")
+        b = read_matrix("B")
+    except ValueError as error:
+        print("Input error:", error)
+        return
+
+    print("\nMatrix A:", a)
+    print("Matrix B:", b)
+
+    if len(a) == len(b) and len(a[0]) == len(b[0]):
+        print("\nAddition (A + B):", add_matrices(a, b))
+        print("Subtraction (A - B):", subtract_matrices(a, b))
+    else:
+        print("\nAddition and subtraction require matrices of the same order.")
+
+    if len(a[0]) == len(b):
+        print("\nMultiplication (A x B):", multiply_matrices(a, b))
+    else:
+        print("\nMultiplication is not possible: columns of A must equal rows of B.")
+
+    print("\nTranspose of A:", transpose(a))
+    print("Transpose of B:", transpose(b))
+
+
+if __name__ == "__main__":
+    main()
