@@ -6,8 +6,8 @@ This teaching group contains Questions 9 and 10 from the compiled experiment she
 
 | Question | File | Main concepts |
 |---|---|---|
-| 9 (using NumPy) | `statsA.py` | `np.mean`, `np.median`, `np.std`, `np.min`, `np.max` |
-| 9 (without NumPy) | `statsB.py` | Loops, sorting, mean, median, population standard deviation |
+| 9 (using NumPy) | `9-statistics-numpy.py` | `np.mean`, `np.median`, `np.std`, `np.min`, `np.max` |
+| 9 (without NumPy) | `9-statistics-manual.py` | Loops, sorting, mean, median, population standard deviation |
 | 10 (using NumPy) | `10-matrix-operations-numpy.py` | Array addition, subtraction, multiplication, transpose |
 | 10 (without NumPy) | `10-matrix-operations-manual.py` | Nested lists and loops for matrix operations |
 
@@ -39,8 +39,8 @@ python -m pip install numpy
 ## How to run
 
 ```bash
-python "Lab 5/statsA.py"
-python "Lab 5/statsB.py"
+python "Lab 5/9-statistics-numpy.py"
+python "Lab 5/9-statistics-manual.py"
 python "Lab 5/10-matrix-operations-numpy.py"
 python "Lab 5/10-matrix-operations-manual.py"
 ```
