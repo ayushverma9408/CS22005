@@ -1,48 +1,52 @@
-# Lab 4 — Object-Oriented Programming and NumPy
+# Lab 4 — Inheritance and NumPy Student Marks Analysis
 
-This lab combines an object-oriented library exercise with NumPy array operations.
+This teaching group contains Questions 7 and 8 from the compiled experiment sheet.
 
 ## Programs
 
-| File | Question / task | Main concepts |
+| Question | File | Main concepts |
 |---|---|---|
-| `1-library.py` | Model books, magazines and journals; display, issue and return items | Classes, objects, inheritance, method overriding |
-| `2-numpyA.py` | Matrix operations using NumPy | Arrays, matrix arithmetic |
-| `2-numpyB.py` | Further matrix operations using NumPy | Array operations and numerical computation |
+| 7 | `1-library.py` | Classes, inheritance, polymorphism, issue/return operations |
+| 8 | `8-student-marks.py` | NumPy arrays, totals, averages, percentage improvement, vectorization |
 
-## How to run
+## Question 8 data
 
-Install NumPy once:
+The program uses the mid-semester and end-semester marks for five students across Mathematics, Physics, Chemistry and English, as printed on page 1 of the compiled experiment sheet.
+
+For each student it calculates total and average marks in both examinations, then calculates percentage improvement:
+
+```text
+((End-semester total - Mid-semester total) / Mid-semester total) * 100
+```
+
+It also calculates the average percentage improvement for each subject across the class.
+
+## Dependency
 
 ```bash
 python -m pip install numpy
 ```
 
-Run from the repository root:
+## How to run
 
 ```bash
 python "Lab 4/1-library.py"
-python "Lab 4/2-numpyA.py"
-python "Lab 4/2-numpyB.py"
+python "Lab 4/8-student-marks.py"
 ```
 
 ## Concepts to understand
 
-- A **class** defines the attributes and methods shared by its objects.
-- `__init__` initializes an object.
-- **Inheritance** allows `Book`, `Magazine` and `Journal` to reuse `LibraryItem`.
-- **Method overriding** lets a child class provide its own implementation of an inherited method.
-- A NumPy array stores numerical data and supports vectorized operations.
-
-## Complexity notes
-
-- The library menu scans the list of items to find an ID, so lookup is (O(n)) for (n) items.
-- Basic element-wise operations on an (r \times c) matrix take (O(rc)) time.
+- A **class** defines attributes and methods shared by objects.
+- **Inheritance** allows Book, Magazine and Journal to reuse the LibraryItem class.
+- **Polymorphism** allows related objects to respond to the same method call in their own way.
+- NumPy arrays support vectorized operations.
+- `axis=1` calculates a result across each student's row of subject marks.
 
 ## Viva preparation
 
 1. What is the difference between a class and an object?
-2. What is the purpose of `self`?
-3. Explain inheritance and method overriding.
-4. What is the difference between a Python list and a NumPy array?
-5. What is vectorization?
+2. Explain inheritance and polymorphism.
+3. What is method overriding?
+4. What is vectorization in NumPy?
+5. What does `axis=1` mean in `np.sum()`?
+6. How is percentage improvement calculated?
