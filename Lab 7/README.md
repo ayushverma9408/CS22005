@@ -38,7 +38,7 @@ $$
 f'(x)=\cos x-\sin x
 $$
 
-The program uses the modern `scipy.differentiate.derivative` API to estimate the derivative at (x=0.5). It prints SciPy's estimated error and the exact value for comparison.
+The program uses the modern `scipy.differentiate.derivative` API to estimate the derivative at $x=0.5$. It prints SciPy's estimated error and the exact value for comparison.
 
 A simple central-difference idea is:
 
@@ -46,7 +46,7 @@ $$
 f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}
 $$
 
-A smaller (h) is not always better: very small steps can increase floating-point round-off error.
+A smaller $h$ is not always better: very small steps can increase floating-point round-off error.
 
 ## Q13(b) — Numerical integration
 
@@ -94,13 +94,13 @@ A value close to zero means the fitted values are close to the supplied data. Re
 - Confusing a derivative with a definite integral.
 - Forgetting that integration limits affect the result.
 - Treating the estimated numerical error as the actual error in every case.
-- Mixing up (a,b,c) in the quadratic model.
+- Mixing up $a,b,c$ in the quadratic model.
 - Providing fewer than three data points for a quadratic fit.
 - Forgetting that Matplotlib may open a separate plot window.
 
 ## Complexity
 
-For (n) data points and a fixed-degree polynomial, fitting is dominated by numerical optimization/linear algebra; plotting the fitted line uses the chosen number of sample points. Numerical differentiation and quadrature function evaluations depend on the adaptive numerical method.
+For $n$ data points and a fixed-degree polynomial, fitting is dominated by numerical optimization/linear algebra; plotting the fitted line uses the chosen number of sample points. Numerical differentiation and quadrature function evaluations depend on the adaptive numerical method.
 
 ## Viva questions
 
@@ -114,3 +114,17 @@ For (n) data points and a fixed-degree polynomial, fitting is dominated by numer
 8. What is RMSE?
 9. What is the difference between interpolation and curve fitting?
 10. Why do we plot both the data points and fitted curve?
+
+
+## Viva answers
+
+1. **What is numerical differentiation?** Estimating a derivative using numerical calculations rather than an algebraic differentiation rule.
+2. **What is the central difference formula?** $f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}$.
+3. **What if the step size is poorly chosen?** A large step causes truncation error; an extremely small step can amplify round-off error.
+4. **What is definite integration?** The signed accumulated area under a function between two limits.
+5. **What does `quad` return?** The estimated integral and an estimate of its absolute numerical error.
+6. **What is curve fitting?** Finding a mathematical model whose values approximate the supplied observations.
+7. **What is a quadratic polynomial?** $y=ax^2+bx+c$.
+8. **What is RMSE?** The square root of the mean of squared prediction errors.
+9. **Interpolation vs curve fitting?** Interpolation passes through the supplied points; curve fitting generally seeks a best overall fit and need not pass through every point.
+10. **Why plot both points and curve?** To visually compare the model with the original observations.
