@@ -1,84 +1,109 @@
+"""
+Q7: Library management using classes, inheritance and polymorphism.
+"""
+
+
 class LibraryItem:
-    def __init__(self, id, title):
-        self.id = id
+    """Parent class containing features shared by all library items."""
+
+    def __init__(self, item_id, title):
+        self.item_id = item_id
         self.title = title
         self.issued = False
 
     def display(self):
-        print(self.id, self.title)
+        print(f"ID: {self.item_id} | Title: {self.title} | "
+              f"Status: {'Issued' if self.issued else 'Available'}")
 
     def issue(self):
-        if not self.issued:
-            self.issued = True
-            print(self.title, "issued successfully.")
+        if self.issued:
+            print(f'"{self.title}" is already issued.')
         else:
-            print(self.title, "is already issued.")
+            self.issued = True
+            print(f'"{self.title}" issued successfully.')
 
     def return_item(self):
-        if self.issued:
-            self.issued = False
-            print(self.title, "returned successfully.")
+        if not self.issued:
+            print(f'"{self.title}" was not issued.')
         else:
-            print(self.title, "was not issued.")
+            self.issued = False
+            print(f'"{self.title}" returned successfully.')
 
 
+# Child classes inherit the common data and methods from LibraryItem.
 class Book(LibraryItem):
-    def display(self): print("Book:", self.id, self.title)
+    def display(self):
+        print("Book:", end=" ")
+        super().display()
+
 
 class Magazine(LibraryItem):
-    def display(self): print("Magazine:", self.id, self.title)
+    def display(self):
+        print("Magazine:", end=" ")
+        super().display()
+
 
 class Journal(LibraryItem):
-    def display(self): print("Journal:", self.id, self.title)
+    def display(self):
+        print("Journal:", end=" ")
+        super().display()
 
-# Create library items
-items = [
-    Book(101, "Python Programming"),
-    Magazine(102, "Science Today"),
-    Journal(103, "Computer Science Research"),
-    Book(104, "Data Structures and Algorithms"),
-    Journal(105, "Artificial Intelligence Journal"),
-    Book(106, "Machine Learning Basics")
-]
 
-while True:
-    print("\n----- Library Management System -----")
-    print("1. Display Items")
-    print("2. Issue Item")
-    print("3. Return Item")
-    print("4. Exit")
+def find_item(items, item_id):
+    """Return the item with the requested ID, or None if it is absent."""
+    for item in items:
+        if item.item_id == item_id:
+            return item
+    return None
 
-    ch = int(input("Enter choice: "))
 
-    if ch == 1:
-        print("\nLibrary Items:")
-        for item in items:  item.display()
+def main():
+    items = [
+        Book(101, "Python Programming"),
+        Magazine(102, "Science Today"),
+        Journal(103, "Computer Science Research"),
+        Book(104, "Data Structures and Algorithms"),
+        Journal(105, "Artificial Intelligence Journal"),
+        Book(106, "Machine Learning Basics")
+    ]
 
-    elif ch == 2:
-        id = int(input("Enter Item ID: "))
-        found = False
+    while True:
+        print("\n----- Library Management System -----")
+        print("1. Display Items")
+        print("2. Issue Item")
+        print("3. Return Item")
+        print("4. Exit")
 
-        for item in items:
-            if item.id == id:
+        choice = input("Enter choice: ").strip()
+
+        if choice == "1":
+            print("\nLibrary Items:")
+            for item in items:
+                # Python chooses the correct overridden display() method.
+                item.display()
+
+        elif choice in ("2", "3"):
+            try:
+                item_id = int(input("Enter Item ID: "))
+            except ValueError:
+                print("Item ID must be a whole number.")
+                continue
+
+            item = find_item(items, item_id)
+            if item is None:
+                print("Item not found.")
+            elif choice == "2":
                 item.issue()
-                found = True
-                break
-
-        if not found: print("Item not found.")
-
-    elif ch == 3:
-        id = int(input("Enter Item ID: "))
-        found = False
-        for item in items:
-            if item.id == id:
+            else:
                 item.return_item()
-                found = True
-                break
 
-        if not found: print("Item not found.")
+        elif choice == "4":
+            print("Program ended.")
+            break
 
-    elif ch == 4:
-        print("Program ended.")
-        break
+        else:
+            print("Invalid choice. Enter a number from 1 to 4.")
 
-    else: print("Invalid choice.")
+
+if __name__ == "__main__":
+    main()
