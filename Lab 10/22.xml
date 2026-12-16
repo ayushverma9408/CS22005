@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<students>
+    <student>
+        <roll>CS22001</roll>
+        <name>Aarav Sharma</name>
+        <dept>CSE</dept>
+    </student>
+    <student>
+        <roll>CS22002</roll>
+        <name>Diya Das</name>
+        <dept>CSE</dept>
+    </student>
+    <student>
+        <roll>CS22003</roll>
+        <name>Rohan Bora</name>
+        <dept>ECE</dept>
+    </student>
+</students>
