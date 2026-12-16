@@ -7,7 +7,7 @@ This teaching group contains Questions 11 and 12 from the compiled experiment sh
 | Question | File | Main concepts |
 |---|---|---|
 | 11 | `11-matrix-properties.py` | Determinant, inverse and rank |
-| 12 | `eigen_val_vec.py` | Eigenvalues and eigenvectors |
+| 12 | `12-eigenvalues-eigenvectors.py` | Eigenvalues and eigenvectors |
 
 ## Dependency
 
@@ -19,7 +19,7 @@ python -m pip install numpy
 
 ```bash
 python "Lab 6/11-matrix-properties.py"
-python "Lab 6/eigen_val_vec.py"
+python "Lab 6/12-eigenvalues-eigenvectors.py"
 ```
 
 ## Concepts to understand
