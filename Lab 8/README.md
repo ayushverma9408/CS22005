@@ -19,15 +19,15 @@ python "Lab 8/15-numerical-minimization.py"
 
 The program minimizes:
 
-[
+$$
 f(x,y)=(x-2)^2+(y-2)^2
-]
+$$
 
 Each squared term is non-negative. Both become zero at (x=2) and (y=2). Therefore:
 
-[
+$$
 f(2,2)=0
-]
+$$
 
 This is the global minimum for this particular function.
 
