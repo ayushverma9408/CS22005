@@ -1,14 +1,20 @@
 # Lab 8 — Numerical Minimization
 
-This lab uses SciPy's optimization tools to find the minimum of a multivariable function.
+This teaching group contains Question 15 from the compiled experiment sheet.
 
 ## Program
 
-| File | Question / task | Main concepts |
+| Question | File | Main concepts |
 |---|---|---|
-| `minimize.py` | Minimize a two-variable quadratic function | Objective functions, optimization, numerical minimization |
+| 15 | `15-numerical-minimization.py` | Objective functions, optimization, numerical minimization |
 
-The program defines (f(x,y)=(x-2)^2+(y-2)^2), whose theoretical minimum is 0 at ((2,2)).
+The program minimizes:
+
+```text
+f(x, y) = (x - 2)^2 + (y - 2)^2
+```
+
+The theoretical minimum is 0 at (2, 2).
 
 ## Dependency
 
@@ -19,7 +25,7 @@ python -m pip install scipy
 ## How to run
 
 ```bash
-python "Lab 8/minimize.py"
+python "Lab 8/15-numerical-minimization.py"
 ```
 
 ## Concepts to understand
