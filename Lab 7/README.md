@@ -1,45 +1,52 @@
-# Lab 7 — Curve Fitting, Differentiation and Integration
+# Lab 7 — Numerical Calculus and Polynomial Curve Fitting
 
-This lab applies scientific Python libraries to numerical methods.
+This teaching group contains Questions 13 and 14 from the compiled experiment sheet.
 
 ## Programs
 
-| File | Question / task | Main concepts |
+| Question | File | Main concepts |
 |---|---|---|
-| `curve_fitting.py` | Fit a second-degree polynomial to data and visualize the fit | NumPy polynomial fitting, Matplotlib |
-| `diff.py` | Numerically estimate the derivative of a function | Numerical differentiation, SciPy |
-| `integral.py` | Numerically integrate a function over an interval | Definite integration, SciPy quadrature |
+| 13 | `13-numerical-differentiation.py` | Numerical derivative using SciPy |
+| 13 | `13-numerical-integration.py` | Definite integration using SciPy quadrature |
+| 14 | `14-polynomial-curve-fitting.py` | Second-degree polynomial fitting and plotting |
+
+## Question 14 data
+
+The curve-fitting program uses the six points printed on page 2 of the compiled sheet:
+
+```text
+x = [1, 2, 3, 4, 5, 6]
+y = [6, 17, 34, 57, 86, 121]
+```
+
+They follow the polynomial y = 3x² + 2x + 1.
 
 ## Dependencies
 
 ```bash
-python -m pip install numpy scipy matplotlib
+python -m pip install "scipy>=1.15" numpy matplotlib
 ```
 
 ## How to run
 
 ```bash
-python "Lab 7/curve_fitting.py"
-python "Lab 7/diff.py"
-python "Lab 7/integral.py"
+python "Lab 7/13-numerical-differentiation.py"
+python "Lab 7/13-numerical-integration.py"
+python "Lab 7/14-polynomial-curve-fitting.py"
 ```
 
 ## Concepts to understand
 
-- **Curve fitting** finds a mathematical curve that approximates given data points.
-- A degree-2 polynomial has the form (y=ax^2+bx+c).
 - A derivative describes the instantaneous rate of change of a function.
 - A definite integral represents accumulated quantity or signed area over an interval.
 - Numerical methods approximate mathematical results using computation.
-
-## Compatibility note
-
-The current `diff.py` imports `scipy.misc.derivative`, an API deprecated in older SciPy releases and removed in newer versions. If it fails with an import error, the code will need an updated numerical-differentiation approach. The original file is retained for now.
+- A second-degree polynomial has the form y = ax² + bx + c.
+- Curve fitting estimates coefficients that make a curve fit the given data.
 
 ## Viva preparation
 
-1. What is curve fitting?
-2. What do polynomial coefficients represent?
-3. Differentiate numerical and symbolic differentiation.
-4. What is the meaning of a definite integral?
-5. What is numerical integration error?
+1. Differentiate numerical and symbolic differentiation.
+2. What is the meaning of a definite integral?
+3. What does the estimated integration error represent?
+4. What is curve fitting?
+5. What do the coefficients a, b and c represent?
