@@ -80,7 +80,7 @@ See each lab README for the complete file list, concepts, dependencies, run comm
 - **Lab 5:** `examdata.py` is retained as an empty archival placeholder from the original repository. The statistics and matrix programs are provided separately.
 - **Lab 7:** numerical differentiation uses `scipy.differentiate.derivative`; the requirements file therefore specifies SciPy 1.15 or later.
 - **Lab 9:** SQLite database files are created locally when the database programs run.
-- **Lab 10:** web-scraping exercises require an internet connection and may be affected by changes to the target websites. Question 22 expects an XML input file named `22.xml`; provide it in the program's working directory.
+- **Lab 10:** web-scraping exercises require an internet connection and may be affected by changes to the target websites. Question 22 includes a sample `22.xml` input file in the Lab 10 folder.
 - **Lab 10:** Tkinter requires a Python installation that includes the Tk GUI toolkit.
 - **Lab 12:** the Git commands are practical examples. Replace placeholder repository URLs, branch names and file paths with those for the repository you are using.
 
