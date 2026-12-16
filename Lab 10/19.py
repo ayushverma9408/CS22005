@@ -1,95 +1,146 @@
+from pathlib import Path
 import sqlite3
 import tkinter as tk
 from tkinter import messagebox
 
-con = sqlite3.connect("library.db")
+# Keep the database beside this Python file.
+DB_FILE = Path(__file__).with_name("library.db")
+
+con = sqlite3.connect(DB_FILE)
 cur = con.cursor()
 
 cur.execute("""
-CREATE TABLE IF NOT EXISTS books(
+CREATE TABLE IF NOT EXISTS books (
     bid INTEGER PRIMARY KEY,
-    title TEXT,
-    author TEXT,
-    status TEXT DEFAULT 'Available'
+    title TEXT NOT NULL,
+    author TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'Available'
 )
 """)
 con.commit()
 
 
-def add_book():
+def get_book_id():
+    """Read and validate the Book ID entered in the first box."""
     try:
-        bid = int(e1.get())
-        title = e2.get()
-        author = e3.get()
+        bid = int(e1.get().strip())
+        if bid <= 0:
+            raise ValueError
+        return bid
+    except ValueError:
+        messagebox.showerror("Invalid Book ID", "Enter a positive integer Book ID.")
+        return None
 
-        if not title or not author:
-            messagebox.showerror("Error", "Enter all details")
-            return
 
+def add_book():
+    bid = get_book_id()
+    if bid is None:
+        return
+
+    title = e2.get().strip()
+    author = e3.get().strip()
+
+    if not title or not author:
+        messagebox.showerror("Missing details", "Enter both book title and author.")
+        return
+
+    try:
         cur.execute(
-            "INSERT INTO books(bid, title, author) VALUES (?, ?, ?)",
+            "INSERT INTO books (bid, title, author) VALUES (?, ?, ?)",
             (bid, title, author)
         )
         con.commit()
-        messagebox.showinfo("Success", "Book added")
-    except ValueError:
-        messagebox.showerror("Error", "Book ID must be an integer")
+        messagebox.showinfo("Success", "Book added successfully.")
+        show_books()
     except sqlite3.IntegrityError:
-        messagebox.showerror("Error", "Book ID already exists")
+        messagebox.showerror("Duplicate ID", "A book with this ID already exists.")
 
 
 def issue_book():
+    bid = get_book_id()
+    if bid is None:
+        return
+
     cur.execute(
-        "UPDATE books SET status='Issued' WHERE bid=? AND status='Available'",
-        (e1.get(),)
+        "UPDATE books SET status = 'Issued' "
+        "WHERE bid = ? AND status = 'Available'",
+        (bid,)
     )
     con.commit()
 
     if cur.rowcount:
-        messagebox.showinfo("Success", "Book issued")
+        messagebox.showinfo("Success", "Book issued successfully.")
+        show_books()
     else:
-        messagebox.showinfo("Notice", "Book unavailable or ID not found")
+        messagebox.showinfo("Notice", "Book not found or it is already issued.")
 
 
 def return_book():
+    bid = get_book_id()
+    if bid is None:
+        return
+
     cur.execute(
-        "UPDATE books SET status='Available' WHERE bid=? AND status='Issued'",
-        (e1.get(),)
+        "UPDATE books SET status = 'Available' "
+        "WHERE bid = ? AND status = 'Issued'",
+        (bid,)
     )
     con.commit()
 
     if cur.rowcount:
-        messagebox.showinfo("Success", "Book returned")
+        messagebox.showinfo("Success", "Book returned successfully.")
+        show_books()
     else:
-        messagebox.showinfo("Notice", "Issued book not found")
+        messagebox.showinfo("Notice", "No issued book was found with this ID.")
 
 
 def search_book():
-    cur.execute("SELECT * FROM books WHERE bid=?", (e1.get(),))
-    row = cur.fetchone()
+    bid = get_book_id()
+    if bid is None:
+        return
 
-    if row:
-        messagebox.showinfo("Book Details", str(row))
+    cur.execute("SELECT bid, title, author, status FROM books WHERE bid = ?", (bid,))
+    book = cur.fetchone()
+
+    if book:
+        messagebox.showinfo(
+            "Book Details",
+            f"ID: {book[0]}\nTitle: {book[1]}\nAuthor: {book[2]}\nStatus: {book[3]}"
+        )
     else:
-        messagebox.showinfo("Search", "Book not found")
+        messagebox.showinfo("Search", "Book not found.")
 
 
 def show_books():
-    cur.execute("SELECT * FROM books")
-    rows = cur.fetchall()
+    cur.execute("SELECT bid, title, author, status FROM books ORDER BY bid")
+    books = cur.fetchall()
 
     output.delete("1.0", tk.END)
+    if not books:
+        output.insert(tk.END, "No books in the library yet.\n")
+        return
 
-    for row in rows:
-        output.insert(tk.END, str(row) + "\n")
+    for book in books:
+        output.insert(
+            tk.END,
+            f"ID: {book[0]} | Title: {book[1]} | "
+            f"Author: {book[2]} | Status: {book[3]}\n"
+        )
+
+
+def close_app():
+    """Close the database connection when the window is closed."""
+    con.close()
+    root.destroy()
 
 
 root = tk.Tk()
 root.title("Library Management System")
-root.geometry("450x450")
+root.geometry("650x500")
+root.protocol("WM_DELETE_WINDOW", close_app)
 
 tk.Label(root, text="Library Management System",
-         font=("Arial", 16)).pack(pady=10)
+         font=("Arial", 16, "bold")).pack(pady=10)
 
 tk.Label(root, text="Book ID").pack()
 e1 = tk.Entry(root)
@@ -109,8 +160,8 @@ tk.Button(root, text="Return Book", command=return_book).pack(pady=3)
 tk.Button(root, text="Search Book", command=search_book).pack(pady=3)
 tk.Button(root, text="Show All Books", command=show_books).pack(pady=3)
 
-output = tk.Text(root, height=7, width=50)
+output = tk.Text(root, height=10, width=75)
 output.pack(pady=10)
 
+show_books()
 root.mainloop()
-con.close()
