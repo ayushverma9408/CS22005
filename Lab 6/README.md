@@ -1,13 +1,13 @@
-# Lab 6 — Matrix Operations and Eigenvalues
+# Lab 6 — Matrix Properties and Eigenvalues
 
-This lab uses NumPy to perform matrix calculations.
+This teaching group contains Questions 11 and 12 from the compiled experiment sheet.
 
 ## Programs
 
-| File | Question / task | Main concepts |
+| Question | File | Main concepts |
 |---|---|---|
-| `det_inv_adj.py` | Calculate determinant, inverse and adjoint of a square matrix | Determinants, matrix inverse, adjugate |
-| `eigen_val_vec.py` | Calculate eigenvalues and eigenvectors | Characteristic equation, eigenpairs |
+| 11 | `11-matrix-properties.py` | Determinant, inverse and rank |
+| 12 | `eigen_val_vec.py` | Eigenvalues and eigenvectors |
 
 ## Dependency
 
@@ -18,7 +18,7 @@ python -m pip install numpy
 ## How to run
 
 ```bash
-python "Lab 6/det_inv_adj.py"
+python "Lab 6/11-matrix-properties.py"
 python "Lab 6/eigen_val_vec.py"
 ```
 
@@ -26,24 +26,20 @@ python "Lab 6/eigen_val_vec.py"
 
 - A determinant is defined for square matrices.
 - A matrix is invertible only when its determinant is non-zero.
-- The adjugate is the transpose of the cofactor matrix.
-- An eigenvalue λ and non-zero eigenvector (v) satisfy (Av = \lambda v).
-
-## Complexity notes
-
-For an (n \times n) dense matrix, standard numerical determinant, inverse and eigenvalue routines generally require (O(n^3)) time.
+- The **rank** is the number of linearly independent rows or columns.
+- An eigenvalue λ and non-zero eigenvector v satisfy Av = λv.
 
 ## Important edge cases
 
-- The input must describe a square matrix.
+- Enter a square matrix for all these operations.
 - A singular matrix has no ordinary inverse.
 - Floating-point results may contain small rounding errors.
 - Eigenvectors are not unique in scale: any non-zero scalar multiple is also an eigenvector.
 
 ## Viva preparation
 
-1. What is a square matrix?
+1. What is a determinant?
 2. When does a matrix have an inverse?
-3. Define the adjugate of a matrix.
+3. What is the rank of a matrix?
 4. What is the characteristic equation?
-5. Verify the eigenvector relation (Av = \lambda v).
+5. Verify the eigenvector relation Av = λv.
