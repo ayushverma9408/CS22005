@@ -28,23 +28,23 @@ python "Lab 7/14-polynomial-curve-fitting.py"
 
 Differentiation measures the instantaneous rate of change of a function. For:
 
-[
+$$
 f(x)=\sin x+\cos x
-]
+$$
 
 the exact derivative is:
 
-[
+$$
 f'(x)=\cos x-\sin x
-]
+$$
 
 The program uses the modern `scipy.differentiate.derivative` API to estimate the derivative at (x=0.5). It prints SciPy's estimated error and the exact value for comparison.
 
 A simple central-difference idea is:
 
-[
+$$
 f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}
-]
+$$
 
 A smaller (h) is not always better: very small steps can increase floating-point round-off error.
 
@@ -52,17 +52,17 @@ A smaller (h) is not always better: very small steps can increase floating-point
 
 The program evaluates:
 
-[
+$$
 \int_0^2 (x^3+2x+5)\,dx
-]
+$$
 
 SciPy's `quad` returns two values: the estimated integral and an estimate of the absolute numerical error.
 
 The antiderivative is:
 
-[
+$$
 \frac{x^4}{4}+x^2+5x
-]
+$$
 
 Therefore, the exact value for the given limits is **18**. This gives a useful check against the numerical answer.
 
@@ -70,9 +70,9 @@ Therefore, the exact value for the given limits is **18**. This gives a useful c
 
 The model is:
 
-[
+$$
 y=ax^2+bx+c
-]
+$$
 
 The program uses the six data points:
 
@@ -83,9 +83,9 @@ y = [6, 17, 34, 57, 86, 121]
 
 These points lie exactly on (y=3x^2+2x+1). `curve_fit` estimates the coefficients (a,b,c). The program then draws the original points and fitted curve, and calculates RMSE (root mean square error):
 
-[
+$$
 RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}
-]
+$$
 
 A value close to zero means the fitted values are close to the supplied data. Real experimental data will generally not fit perfectly.
 
