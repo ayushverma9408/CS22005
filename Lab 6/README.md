@@ -85,7 +85,7 @@ For (A=\begin{bmatrix}2&0\\0&3\end{bmatrix}), the eigenvalues are 2 and 3. The c
 
 ## Complexity
 
-For an (n\times n) dense matrix, determinant, inverse, rank and general eigenvalue calculations are typically cubic-time operations, (O(n^3)). The cofactor-based adjugate shown here computes many ((n-1)\times(n-1)) determinants and is more expensive for large matrices; it is intended for learning the definition.
+For an (n\times n) dense matrix, determinant, inverse, rank and general eigenvalue calculations are typically cubic-time operations, $O(n^3)$. The cofactor-based adjugate shown here computes many ((n-1)\times(n-1)) determinants and is more expensive for large matrices; it is intended for learning the definition.
 
 ## Viva questions
 
@@ -99,3 +99,17 @@ For an (n\times n) dense matrix, determinant, inverse, rank and general eigenval
 8. What is the characteristic equation?
 9. Why are eigenvectors stored column-wise by NumPy?
 10. Why can floating-point answers have small errors?
+
+
+## Viva answers
+
+1. **What is a square matrix?** A matrix with the same number of rows and columns.
+2. **When is a matrix singular?** When its determinant is zero; it has no ordinary inverse.
+3. **When does an inverse exist?** When the matrix is square and has full rank (equivalently, non-zero determinant).
+4. **What are minor and cofactor?** A minor is the determinant after deleting a row and column; a cofactor is the signed minor.
+5. **What is the adjugate?** The transpose of the cofactor matrix.
+6. **What is rank?** The maximum number of linearly independent rows or columns.
+7. **What are eigenvalues and eigenvectors?** Values and non-zero vectors satisfying $Av=\lambda v$.
+8. **What is the characteristic equation?** $\det(A-\lambda I)=0$.
+9. **Why are eigenvectors columns in NumPy?** Each returned column corresponds to the eigenvalue at the same index.
+10. **Why can answers have small decimal errors?** Computers use finite-precision floating-point arithmetic.
