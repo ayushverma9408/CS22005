@@ -78,7 +78,7 @@ See each lab README for the complete file list, concepts, dependencies, run comm
 
 - **Lab 3:** Question 6 reads `students.txt` and appends results to `results.txt`. Run the program from inside the Lab 3 directory so these relative paths resolve.
 - **Lab 5:** `examdata.py` is retained as an empty archival placeholder from the original repository. The statistics and matrix programs are provided separately.
-- **Lab 7:** numerical differentiation uses `scipy.differentiate.derivative`; the requirements file therefore specifies SciPy 1.15 or later.
+- **Lab 7:** Question 13's numerical differentiation program uses `scipy.differentiate.derivative`; the requirements file therefore specifies SciPy 1.15 or later.
 - **Lab 9:** SQLite database files are created locally when the database programs run.
 - **Lab 10:** web-scraping exercises require an internet connection and may be affected by changes to the target websites. Question 22 includes a sample `22.xml` input file in the Lab 10 folder.
 - **Lab 10:** Tkinter requires a Python installation that includes the Tk GUI toolkit.
