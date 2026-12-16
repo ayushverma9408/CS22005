@@ -12,20 +12,26 @@ data = {
 df = pd.DataFrame(data)
 
 print("Student Data:")
-print(df)
+print(df.to_string(index=False))
 
-# Subject-wise score distribution
+# Box plot: compare the score distributions of all subjects.
+plt.figure(figsize=(8, 5))
 sns.boxplot(data=df)
 plt.title("Subject-wise Score Distribution")
+plt.xlabel("Subjects")
+plt.ylabel("Scores")
+plt.tight_layout()
 plt.show()
 
-# Pairwise relationships
-sns.pairplot(df)
+# Pair plot: show pairwise relationships between numerical columns.
+pair_figure = sns.pairplot(df)
+pair_figure.fig.suptitle("Pairwise Subject Score Relationships", y=1.02)
 plt.show()
 
-# Correlation heatmap
-corr = df.corr()
-
-sns.heatmap(corr, annot=True, cmap="coolwarm")
-plt.title("Correlation Heatmap")
+# Correlation matrix: values range from -1 to +1.
+corr = df.corr(numeric_only=True)
+plt.figure(figsize=(7, 5))
+sns.heatmap(corr, annot=True, cmap="coolwarm", vmin=-1, vmax=1, fmt=".2f")
+plt.title("Subject Score Correlation Heatmap")
+plt.tight_layout()
 plt.show()
