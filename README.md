@@ -1,17 +1,19 @@
-# CS22005 — Python Lab
+# CS22005 — Python Programming Lab
 
-Python lab exercises covering programming fundamentals, data handling and numerical/scientific computing.
+> Python laboratory exercises, from programming fundamentals to numerical and scientific computing.
 
-## Repository structure
+Programs are grouped by lab sheet. The original numbering is retained so each file can be matched with its corresponding coursework question.
+
+## Repository layout
 
 ```text
 CS22005/
-├── Lab 1/       # Number programs and Fibonacci
+├── Lab 1/       # Number problems and sequences
 ├── Lab 2/       # Basic Python exercises
 ├── Lab 3/       # Student data and string-frequency exercises
 ├── Lab 4/       # Library exercise and NumPy arrays
 ├── Lab 5/       # Exam data and statistics
-├── Lab 6/       # Determinants, inverses, adjoints and eigenvalues
+├── Lab 6/       # Matrix operations and eigenvalues
 ├── Lab 7/       # Curve fitting, differentiation and integration
 ├── Lab 8/       # Numerical minimization
 ├── Lab 9/       # Exercises 16–18
@@ -21,37 +23,48 @@ CS22005/
 └── README.md
 ```
 
-## Topics represented in the exercises
+## Topics covered
 
-- Python fundamentals, number problems and sequences
-- Strings, files and student-data processing
-- NumPy and numerical arrays
-- Descriptive statistics
-- Matrix operations, determinants and eigenvalues/eigenvectors
-- Curve fitting, differentiation and integration
-- Numerical optimization
+| Labs | Topics |
+|---|---|
+| 1–2 | Python fundamentals, number problems, sequences, functions and validation |
+| 3–4 | Strings, files, student data, frequency counting, libraries and NumPy |
+| 5 | Exam data and descriptive statistics |
+| 6 | Determinants, inverse, adjoint, eigenvalues and eigenvectors |
+| 7 | Curve fitting, differentiation and integration |
+| 8 | Numerical minimization |
+| 9–11 | Further coursework exercises (questions 16–28) |
 
-## Run an exercise
+## Setup
 
-Python 3 is required. From the repository root:
+Python 3 is required. Clone the repository and run an exercise from the root directory:
 
 ```bash
 python "Lab 1/1-prime-factorial.py"
 ```
 
-If an exercise uses third-party packages such as NumPy, install the required package in your environment:
+Install NumPy for exercises that require it:
 
 ```bash
 python -m pip install numpy
 ```
 
+If an exercise uses another third-party package, install that dependency before running it.
+
 ## Repository conventions
 
-- Keep the original lab numbering so exercises remain easy to identify.
-- Use descriptive filenames for new programs.
-- Keep input/output data files beside the exercise that uses them.
-- Do not commit virtual environments, cache folders or editor-specific files.
+- Keep each question in a separate `.py` file.
+- Preserve the original lab/question numbering.
+- Use descriptive filenames when the question has a clear topic.
+- Keep input data beside the exercise that uses it.
+- Do not commit virtual environments, `__pycache__`, `.pyc` files or editor-specific folders.
+- Mention any non-standard dependency in the relevant lab notes.
 
-## Language / environment
+## Coursework completeness note
 
-Python 3 · NumPy
+A few tracked files are currently empty placeholders: `Lab 5/examdata.py` and `Lab 5/statsA.py`. They are listed here for visibility and should be completed or removed when their intended status is confirmed.
+
+## Language and tools
+
+- **Language:** Python 3
+- **Libraries:** NumPy (and other packages where required)
