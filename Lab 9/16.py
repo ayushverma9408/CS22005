@@ -1,3 +1,4 @@
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 
@@ -24,7 +25,8 @@ def read_student():
 
 
 def main():
-    with sqlite3.connect(DB_FILE) as con:
+    # The connection context commits/rolls back; closing() also closes the file.
+    with closing(sqlite3.connect(DB_FILE)) as con, con:
         con.execute("""
             CREATE TABLE IF NOT EXISTS students (
                 roll INTEGER PRIMARY KEY,
