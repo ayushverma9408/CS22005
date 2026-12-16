@@ -1,12 +1,14 @@
+from pathlib import Path
 import xml.etree.ElementTree as ET
 
-tree = ET.parse("22.xml")
+xml_file = Path(__file__).with_name("22.xml")
+tree = ET.parse(xml_file)
 root = tree.getroot()
 
-for s in root.findall("student"):
-    roll = s.find("roll").text
-    name = s.find("name").text
-    dept = s.find("dept").text
+for student in root.findall("student"):
+    roll = student.findtext("roll", default="")
+    name = student.findtext("name", default="")
+    dept = student.findtext("dept", default="")
 
     print("Roll:", roll)
     print("Name:", name)
