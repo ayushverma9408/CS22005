@@ -14,6 +14,7 @@ try:
     soup = BeautifulSoup(response.text, "html.parser")
     products = soup.find_all("article", class_="product_pod")
 
+    saved_count = 0
     with csv_file.open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(["Product Name", "Price"])
@@ -30,9 +31,10 @@ try:
             price = price_tag.get_text(strip=True)
 
             writer.writerow([name, price])
+            saved_count += 1
             print(name, price)
 
-    print(f"\n{len(products)} book cards found.")
+    print(f"\n{saved_count} books saved.")
     print("Data saved to:", csv_file)
 
 except requests.exceptions.RequestException as error:
