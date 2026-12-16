@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd
 
 data = {
@@ -11,20 +12,21 @@ df = pd.DataFrame(data)
 print("Original Data:")
 print(df)
 
-# Fill missing values
+# Fill missing numeric values with the mean of their respective columns.
 df["Age"] = df["Age"].fillna(df["Age"].mean())
 df["Marks"] = df["Marks"].fillna(df["Marks"].mean())
 
-# Remove duplicate rows
+# Remove rows that became identical after missing values were filled.
 df = df.drop_duplicates()
 
-# Convert Age to integer
+# Convert Age from a floating-point value to a whole number.
 df["Age"] = df["Age"].round().astype(int)
 
 print("\nCleaned Data:")
-print(df)
+print(df.to_string(index=False))
 
-# Save cleaned data
-df.to_csv("cleaned_data.csv", index=False)
+# Save the cleaned table beside this Python file.
+output_file = Path(__file__).with_name("cleaned_data.csv")
+df.to_csv(output_file, index=False)
 
-print("\nCleaned data saved to cleaned_data.csv")
+print("\nCleaned data saved to:", output_file)
