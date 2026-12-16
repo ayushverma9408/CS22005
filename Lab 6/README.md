@@ -1,45 +1,101 @@
 # Lab 6 — Matrix Properties and Eigenvalues
 
-This teaching group contains Questions 11 and 12 from the compiled experiment sheet.
+This lab contains Questions 11 and 12.
 
-## Programs
+## Program index
 
-| Question | File | Main concepts |
+| Question | File | What it does |
 |---|---|---|
-| 11 | `11-matrix-properties.py` | Determinant, inverse and rank |
-| 12 | `12-eigenvalues-eigenvectors.py` | Eigenvalues and eigenvectors |
+| 11 | [11-matrix-properties.py](11-matrix-properties.py) | Finds determinant, rank, adjoint and inverse |
+| 12 | [12-eigenvalues-eigenvectors.py](12-eigenvalues-eigenvectors.py) | Finds eigenvalues and eigenvectors |
 
-## Dependency
+## Setup and run
+
+Install NumPy:
 
 ```bash
 python -m pip install numpy
 ```
 
-## How to run
+Run from the repository root:
 
 ```bash
 python "Lab 6/11-matrix-properties.py"
 python "Lab 6/12-eigenvalues-eigenvectors.py"
 ```
 
-## Concepts to understand
+Enter a positive matrix size, then enter exactly that many numbers on each row.
 
-- A determinant is defined for square matrices.
-- A matrix is invertible only when its determinant is non-zero.
-- The **rank** is the number of linearly independent rows or columns.
-- An eigenvalue λ and non-zero eigenvector v satisfy Av = λv.
+## Q11 — Matrix properties
 
-## Important edge cases
+A matrix is a rectangular arrangement of numbers. These programs work with square matrices (same number of rows and columns).
 
-- Enter a square matrix for all these operations.
-- A singular matrix has no ordinary inverse.
-- Floating-point results may contain small rounding errors.
-- Eigenvectors are not unique in scale: any non-zero scalar multiple is also an eigenvector.
+- **Determinant:** a scalar value associated with a square matrix.
+- **Rank:** number of linearly independent rows or columns.
+- **Minor:** determinant left after deleting one row and one column.
+- **Cofactor:** the minor multiplied by the sign `(-1)^(i+j)`.
+- **Adjoint/adjugate:** transpose of the cofactor matrix.
+- **Inverse:** matrix (A^{-1}) satisfying (AA^{-1}=I).
 
-## Viva preparation
+A matrix has an inverse exactly when it is non-singular (equivalently, its determinant is non-zero or its rank is full). The program checks rank before attempting the inverse, avoiding a singular-matrix exception. The adjugate is also calculated for singular matrices.
 
-1. What is a determinant?
-2. When does a matrix have an inverse?
-3. What is the rank of a matrix?
-4. What is the characteristic equation?
-5. Verify the eigenvector relation Av = λv.
+For a 2×2 example:
+
+```text
+A = [1  2]
+    [3  4]
+```
+
+The determinant is (1(4)-2(3)=-2), and the adjugate is:
+
+```text
+[ 4  -2]
+[-3   1]
+```
+
+## Q12 — Eigenvalues and eigenvectors
+
+An eigenvalue (lambda) and its non-zero eigenvector (v) satisfy:
+
+[
+Av = \lambda v
+]
+
+The characteristic equation is:
+
+[
+\det(A-\lambda I)=0
+]
+
+NumPy's `np.linalg.eig(A)` returns the eigenvalues and eigenvectors. Eigenvectors are stored as **columns**: column (i) corresponds to eigenvalue (i). Their scale and sign are not unique.
+
+The final check in the program verifies the equivalent matrix relation (AV=VD), within floating-point tolerance.
+
+## Dry run idea
+
+For (A=[[2,0],[0,3]]), the eigenvalues are 2 and 3. The corresponding eigenvectors point along the two coordinate axes. Substituting either pair into (Av=\lambda v) verifies the definition.
+
+## Common mistakes
+
+- Entering a non-square matrix or the wrong number of values in a row.
+- Trying to calculate an inverse for a singular matrix.
+- Confusing the adjoint (adjugate) with the conjugate transpose.
+- Reading eigenvectors as rows; NumPy stores them in columns.
+- Expecting exact decimal output from floating-point calculations.
+
+## Complexity
+
+For an (n\times n) dense matrix, determinant, inverse, rank and general eigenvalue calculations are typically cubic-time operations, (O(n^3)). The cofactor-based adjugate shown here computes many ((n-1)\times(n-1)) determinants and is more expensive for large matrices; it is intended for learning the definition.
+
+## Viva questions
+
+1. What is a square matrix?
+2. When is a matrix singular?
+3. State the condition for existence of an inverse.
+4. Define minor and cofactor.
+5. What is the adjugate of a matrix?
+6. Define rank.
+7. What is an eigenvalue and eigenvector?
+8. What is the characteristic equation?
+9. Why are eigenvectors stored column-wise by NumPy?
+10. Why can floating-point answers have small errors?
