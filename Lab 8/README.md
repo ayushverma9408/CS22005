@@ -68,3 +68,15 @@ An optimizer can find a local minimum rather than a global one for complicated f
 6. What does `result.fun` contain?
 7. Why should `result.success` be checked?
 8. Why is the minimum of this function zero?
+
+
+## Viva answers
+
+1. **What is optimization?** The process of finding variable values that minimize or maximize an objective.
+2. **What is an objective function?** The mathematical function whose value is being optimized.
+3. **Why is an initial guess needed?** Many numerical optimizers use it as the starting point for their search.
+4. **Local vs global minimum?** A local minimum is smallest in a nearby region; a global minimum is smallest over the entire allowed domain.
+5. **What does `result.x` contain?** The variable values found by the optimizer.
+6. **What does `result.fun` contain?** The objective-function value at the returned point.
+7. **Why check `result.success`?** It indicates whether the optimizer reports successful termination.
+8. **Why is this function's minimum zero?** Both squared terms are non-negative and become zero together at $(2,2)$.
