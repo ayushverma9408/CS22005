@@ -1,3 +1,4 @@
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 
@@ -38,7 +39,7 @@ def add_sample_data_if_empty(con):
 
 
 def main():
-    with sqlite3.connect(DB_FILE) as con:
+    with closing(sqlite3.connect(DB_FILE)) as con, con:
         create_table(con)
         add_sample_data_if_empty(con)
 
