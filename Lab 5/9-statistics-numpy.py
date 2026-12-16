@@ -1,3 +1,8 @@
+"""
+Q9: Calculate descriptive statistics using NumPy.
+The standard deviation is population standard deviation (ddof=0).
+"""
+
 import numpy as np
 
 marks = [78, 85, 92, 67, 88, 73, 95, 81, 76, 89]
@@ -6,14 +11,19 @@ sales = [12500, 13800, 14200, 11900, 15100, 14750, 16000]
 
 
 def statistics(data, name):
-    a = np.array(data)
+    """Print common descriptive statistics for a non-empty dataset."""
+    values = np.array(data, dtype=float)
 
-    print("\n", name)
-    print("Mean:", np.mean(a))
-    print("Median:", np.median(a))
-    print("Standard Deviation:", np.std(a))
-    print("Minimum:", np.min(a))
-    print("Maximum:", np.max(a))
+    if values.size == 0:
+        print(f"\n{name}: no data available.")
+        return
+
+    print(f"\n{name}")
+    print(f"Mean: {np.mean(values):.2f}")
+    print(f"Median: {np.median(values):.2f}")
+    print(f"Population standard deviation: {np.std(values):.2f}")
+    print(f"Minimum: {np.min(values):.2f}")
+    print(f"Maximum: {np.max(values):.2f}")
 
 
 statistics(marks, "Marks")
