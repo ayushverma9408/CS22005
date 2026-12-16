@@ -33,5 +33,13 @@ fig.update_layout(
     template="plotly_white"
 )
 
-# Display an interactive chart (hover, zoom and pan).
+# Save a self-contained interactive HTML chart beside this script.
+output_file = Path(__file__).with_name("outputs")
+output_file.mkdir(exist_ok=True)
+html_file = output_file / "28_interactive_marks_chart.html"
+fig.write_html(html_file, include_plotlyjs=True)
+
+# Open the interactive chart in the default browser/notebook renderer.
 fig.show()
+
+print("Interactive chart saved to:", html_file)
