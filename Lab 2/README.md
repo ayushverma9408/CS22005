@@ -1,49 +1,47 @@
-# Lab 2 — Python Collections and Data Management
+# Lab 2 — Python Collections and Student Data Management
 
-This lab uses tuples, sets, lists and dictionaries to store and process student information.
+This teaching group contains Questions 3 and 4 from the compiled experiment sheet.
 
 ## Programs
 
-| File | Question / task | Main concepts |
+| Question | File | Main concepts |
 |---|---|---|
-| `q1-l2.py` | Analyse course enrolments and identify common and unique courses | Tuples, sets, union, intersection, difference |
-| `q2-l2.py` | Manage student records with insert, delete, search and display operations | Lists, dictionaries, functions, menu-driven programs |
+| 3 | `3-student-record-management.py` | Lists, dictionaries, insertion, deletion, search |
+| 4 | `4-course-enrolment-sets.py` | Tuples, sets, union, intersection, difference |
 
 ## How to run
 
 ```bash
-python "Lab 2/q1-l2.py"
-python "Lab 2/q2-l2.py"
+python "Lab 2/3-student-record-management.py"
+python "Lab 2/4-course-enrolment-sets.py"
 ```
 
 ## Concepts to understand
 
-- **Tuple:** ordered and immutable; used here to store a student's roll number and name.
-- **Set:** unordered collection of unique elements.
-- **Union:** elements present in at least one set.
-- **Intersection:** elements common to the sets.
-- **Difference:** elements in one set but not in the other.
-- **List:** ordered, mutable collection; used to hold student dictionaries.
-- **Dictionary:** key-value mapping; used to represent each student's fields.
+- A **list** is ordered and mutable; the record manager stores multiple student dictionaries in a list.
+- A **dictionary** stores a record as key-value pairs.
+- A **tuple** is ordered and immutable; it stores each student's roll number and name.
+- A **set** stores unique values.
+- **Union** gives all distinct courses; **intersection** gives courses common to sets; **difference** gives courses present in one set but absent from the others.
 
 ## Complexity notes
 
-Let (n) be the number of students and (c) the total number of course entries.
-- Building the enrolment sets takes expected (O(c)) time.
-- Set union/intersection/difference are generally linear in the sizes of the involved sets.
-- In the record manager, insertion is amortized (O(1)); search and deletion are (O(n)) because the list is scanned.
+Let n be the number of student records and c the total number of course entries.
+- Insertion at the end of a Python list is amortized O(1).
+- Search and deletion scan the list and take O(n) time.
+- Set construction and common set operations are expected to take time proportional to the number of elements involved.
 
 ## Important edge cases
 
-- In Question 1, the common-course calculation starts with the first student's set; entering zero students will therefore cause an error. Enter at least one student.
-- Set display order is not guaranteed.
-- The record manager stores records only while the program is running; it does not save them to a file.
-- Roll numbers are treated as strings, which preserves leading zeroes.
+- The student-record program stores data in memory only; records disappear when the program exits.
+- Roll numbers are stored as strings so leading zeroes are preserved.
+- The course-enrolment program handles zero students without attempting an intersection.
+- Set output order is not guaranteed.
 
 ## Viva preparation
 
-1. What is the difference between a list and a tuple?
-2. Can a set contain duplicate values?
-3. Explain union, intersection and difference with an example.
-4. Why is a dictionary useful for storing a student record?
+1. Differentiate list, tuple, set and dictionary.
+2. Why is a tuple suitable for storing fixed student details?
+3. What is the difference between union and intersection?
+4. What does set difference return?
 5. What is the time complexity of searching a list?
