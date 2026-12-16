@@ -61,10 +61,13 @@ Run an individual program from the repository root. For example:
 ```bash
 python "Lab 1/1-prime-factorial.py"
 python "Lab 2/3-student-record-management.py"
+python "Lab 3/5-word-character-frequency.py"
 python "Lab 4/8-student-marks.py"
-python "Lab 5/statsA.py"
+python "Lab 5/9-statistics-numpy.py"
 python "Lab 5/10-matrix-operations-numpy.py"
 python "Lab 6/11-matrix-properties.py"
+python "Lab 7/13-numerical-differentiation.py"
+python "Lab 8/15-numerical-minimization.py"
 python "Lab 9/16.py"
 python "Lab 11/25.py"
 ```
@@ -73,9 +76,9 @@ See each lab README for the complete file list, concepts, dependencies, run comm
 
 ## Notes and known requirements
 
-- **Lab 3:** Question 6 reads `students.txt` and appends results to `results.txt`. Repeated runs append additional output.
+- **Lab 3:** Question 6 reads `students.txt` and appends results to `results.txt`. Run the program from inside the Lab 3 directory so these relative paths resolve.
 - **Lab 5:** `examdata.py` is retained as an empty archival placeholder from the original repository. The statistics and matrix programs are provided separately.
-- **Lab 7:** the original `diff.py` uses `scipy.misc.derivative`, which is unavailable in recent SciPy versions; it requires a compatibility update before running on current SciPy.
+- **Lab 7:** numerical differentiation uses `scipy.differentiate.derivative`; the requirements file therefore specifies SciPy 1.15 or later.
 - **Lab 9:** SQLite database files are created locally when the database programs run.
 - **Lab 10:** web-scraping exercises require an internet connection and may be affected by changes to the target websites. Question 22 expects an XML input file named `22.xml`; provide it in the program's working directory.
 - **Lab 10:** Tkinter requires a Python installation that includes the Tk GUI toolkit.
