@@ -1,0 +1,11 @@
+# Core scientific and data-visualization libraries
+numpy
+scipy
+matplotlib
+pandas
+seaborn
+plotly
+
+# HTTP requests and HTML parsing (Lab 10)
+requests
+beautifulsoup4
