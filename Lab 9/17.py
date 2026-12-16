@@ -1,3 +1,4 @@
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 
@@ -80,7 +81,8 @@ def delete_employee(con):
 
 
 def main():
-    with sqlite3.connect(DB_FILE) as con:
+    # Entering the connection context manages the transaction; closing() closes it.
+    with closing(sqlite3.connect(DB_FILE)) as con, con:
         create_table(con)
 
         while True:
