@@ -1,41 +1,59 @@
-# Lab 5 — Descriptive Statistics
+# Lab 5 — Statistical Analysis and Matrix Operations
 
-This lab calculates statistical measures for sample datasets.
+This teaching group contains Questions 9 and 10 from the compiled experiment sheet.
 
-## Files
+## Programs
 
-| File | Status / purpose |
-|---|---|
-| `statsB.py` | Implemented: computes mean, median, population standard deviation, minimum and maximum for marks, temperatures and sales |
-| `examdata.py` | Empty placeholder in the current repository |
-| `statsA.py` | Empty placeholder in the current repository |
+| Question | File | Main concepts |
+|---|---|---|
+| 9 (using NumPy) | `statsA.py` | `np.mean`, `np.median`, `np.std`, `np.min`, `np.max` |
+| 9 (without NumPy) | `statsB.py` | Loops, sorting, mean, median, population standard deviation |
+| 10 (using NumPy) | `10-matrix-operations-numpy.py` | Array addition, subtraction, multiplication, transpose |
+| 10 (without NumPy) | `10-matrix-operations-manual.py` | Nested lists and loops for matrix operations |
 
-The two empty files are intentionally retained. Their original question statements or intended contents are not available in the current source files, so no replacement program has been invented.
+`examdata.py` is an empty file from the original repository. It is retained as an archival placeholder; it is not needed by the two experiments described in the compiled sheet.
+
+## Question 9 datasets
+
+Both statistics implementations use the exact marks, temperatures and sales lists supplied on page 1 of the compiled experiment sheet.
+
+The standard deviation uses the population definition (division by n), matching NumPy's default `np.std()`.
+
+## Question 10 operations
+
+Both matrix programs perform:
+- Addition and subtraction when the two matrices have the same dimensions.
+- Matrix multiplication when columns in A equal rows in B.
+- Transpose of both A and B.
+
+The manual version uses Python nested lists and loops. The NumPy version uses array operations.
+
+## Dependency
+
+NumPy is needed only for the NumPy versions:
+
+```bash
+python -m pip install numpy
+```
 
 ## How to run
 
 ```bash
+python "Lab 5/statsA.py"
 python "Lab 5/statsB.py"
+python "Lab 5/10-matrix-operations-numpy.py"
+python "Lab 5/10-matrix-operations-manual.py"
 ```
-
-## Concepts to understand
-
-- **Mean:** sum of observations divided by the number of observations.
-- **Median:** middle value after sorting; for an even number of observations, the mean of the two middle values.
-- **Variance:** average squared deviation from the mean.
-- **Standard deviation:** square root of variance.
-- **Minimum / maximum:** smallest and largest observations.
 
 ## Complexity notes
 
-For (n) observations, the implementation uses (O(n)) time for mean and standard deviation, (O(n\log n)) time to sort for the median, and (O(n)) auxiliary space for the sorted copy.
-
-The program divides by (n), so each dataset must be non-empty. Its standard deviation calculation uses population variance (division by (n)), not sample variance (division by (n-1)).
+For n values, mean, standard deviation, minimum and maximum take O(n) time; sorting-based median takes O(n log n). For matrices A of size r×k and B of size k×c, multiplication takes O(rkc) time.
 
 ## Viva preparation
 
-1. Differentiate mean, median and mode.
-2. Why must data be sorted to find the median in this implementation?
-3. What is the difference between population and sample variance?
-4. What does standard deviation tell us about a dataset?
-5. What happens if the dataset is empty?
+1. Differentiate mean, median and standard deviation.
+2. What is the difference between population and sample standard deviation?
+3. What is the condition for matrix addition?
+4. What is the condition for matrix multiplication?
+5. What is a transpose?
+6. What is the difference between NumPy arrays and nested Python lists?
