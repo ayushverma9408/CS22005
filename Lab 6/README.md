@@ -37,7 +37,7 @@ A matrix is a rectangular arrangement of numbers. These programs work with squar
 - **Adjoint/adjugate:** transpose of the cofactor matrix.
 - **Inverse:** matrix (A^{-1}) satisfying (AA^{-1}=I).
 
-A matrix has an inverse exactly when it is non-singular (equivalently, its determinant is non-zero or its rank is full). The program checks rank before attempting the inverse, avoiding a singular-matrix exception. The adjugate is also calculated for singular matrices.
+A matrix has an inverse exactly when it is non-singular (equivalently, its determinant is non-zero or its rank is full). The program checks rank before attempting the inverse. The adjugate is also calculated for singular matrices.
 
 For a 2×2 example:
 
@@ -57,15 +57,15 @@ The determinant is (1(4)-2(3)=-2), and the adjugate is:
 
 An eigenvalue (lambda) and its non-zero eigenvector (v) satisfy:
 
-[
-Av = \lambda v
-]
+$$
+Av=\lambda v
+$$
 
 The characteristic equation is:
 
-[
+$$
 \det(A-\lambda I)=0
-]
+$$
 
 NumPy's `np.linalg.eig(A)` returns the eigenvalues and eigenvectors. Eigenvectors are stored as **columns**: column (i) corresponds to eigenvalue (i). Their scale and sign are not unique.
 
@@ -73,7 +73,7 @@ The final check in the program verifies the equivalent matrix relation (AV=VD), 
 
 ## Dry run idea
 
-For (A=[[2,0],[0,3]]), the eigenvalues are 2 and 3. The corresponding eigenvectors point along the two coordinate axes. Substituting either pair into (Av=\lambda v) verifies the definition.
+For (A=\begin{bmatrix}2&0\\0&3\end{bmatrix}), the eigenvalues are 2 and 3. The corresponding eigenvectors point along the two coordinate axes. Substituting either pair into (Av=\lambda v) verifies the definition.
 
 ## Common mistakes
 
