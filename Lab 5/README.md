@@ -11,8 +11,6 @@ This teaching group contains Questions 9 and 10 from the compiled experiment she
 | 10 (using NumPy) | `10-matrix-operations-numpy.py` | Array addition, subtraction, multiplication, transpose |
 | 10 (without NumPy) | `10-matrix-operations-manual.py` | Nested lists and loops for matrix operations |
 
-`examdata.py` is an empty file from the original repository. It is retained as an archival placeholder; it is not needed by the two experiments described in the compiled sheet.
-
 ## Question 9 datasets
 
 Both statistics implementations use the exact marks, temperatures and sales lists supplied on page 1 of the compiled experiment sheet.
