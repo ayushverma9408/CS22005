@@ -75,4 +75,5 @@ with sqlite3.connect(DB_FILE) as con:
             f"quantity = {quantity}"
         )
 
+con.close()
 print("\nDatabase file:", DB_FILE.name)
