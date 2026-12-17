@@ -1,4 +1,4 @@
-# CS22005 — Python Programming Laboratory
+# CS22005 — Computational Tools and Programming Laboratory
 
 <p align="center">
   <strong>National Institute of Technology Silchar</strong><br>
@@ -13,26 +13,24 @@
 
 ## About
 
-This repository contains laboratory assignments, practical implementations, explanations, and experiment results for **Python Programming Laboratory (CS22005)**.
+This repository contains laboratory assignments, practical implementations, explanations, and experiment results for **Computational Tools and Programming Laboratory (CS22005)**.
 
-**Repository focus:** Python programming fundamentals, data structures, object-oriented programming, numerical computing, databases, GUI development, data handling, visualization and Git/GitHub workflows.
+**L–T–P–C:** `0-0-3-1.5`  
+**Prerequisite:** Programming fundamentals  
+**Primary language/tooling:** Python 3.10+ and its computational/data-science ecosystem
 
-**Primary tools/language:** Python 3.10+; selected practicals use third-party libraries
+## Official syllabus (NIT Silchar)
 
-**L–T–P–C:** Not stated in this README
+- **Python fundamentals:** Lists, tuples, functions, and fundamental programming constructs.
+- **Computational problem solving:** Matrix operations and mathematical analysis, database interaction, web scraping, and XML data processing.
+- **Data analysis and visualization:** Statistical computation, plotting, and curve fitting using SciPy, Matplotlib, Seaborn, and Plotly.
+- **Source code management:** Git and GitHub; version-control concepts; repository creation and management; branching and merging; distributed workflows; collaborative code sharing, version tracking, and project collaboration.
 
-## Topics covered
+## Repository practical coverage
 
-- Python fundamentals, functions, recursion and problem solving
-- Lists, tuples, sets, dictionaries and string processing
-- File handling and exception handling
-- Object-oriented programming and polymorphism
-- NumPy, matrix operations, statistics and numerical methods
-- SciPy optimization and curve fitting
-- SQLite database programming
-- Tkinter, web scraping, CSV, XML and Pandas
-- Matplotlib, Seaborn and Plotly
-- Git and GitHub practical workflows
+The lab index below records the assignments currently organized in this repository. It includes supporting practical work and the separately identified CTP practice session; the official syllabus above remains the authoritative course outline.
+
+
 
 ## Repository structure
 
