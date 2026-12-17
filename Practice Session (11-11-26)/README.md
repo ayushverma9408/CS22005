@@ -291,7 +291,7 @@ M=\begin{bmatrix}
 88&92&79\\
 55&60&48\\
 91&85&94
-\\end{bmatrix}
+\end{bmatrix}
 \]
 
 ### Understand NumPy axes
