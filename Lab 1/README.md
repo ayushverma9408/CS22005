@@ -20,13 +20,15 @@ These diagrams show the two main algorithms before you read the code.
 ```mermaid
 flowchart TD
     A[Read integer n] --> B[Calculate factorial]
-    B --> C[Start divisor i = 2]
-    C --> D{i squared <= n?}
-    D -->|No| E[No divisor found: prime]
-    D -->|Yes| G{n mod i equals 0?}
-    G -->|Yes| H[Not prime]
-    G -->|No| I[Increase i]
-    I --> D
+    B --> C{Is n less than 2?}
+    C -->|Yes| H[Not prime]
+    C -->|No| D[Start divisor i = 2]
+    D --> E{i squared <= n?}
+    E -->|No| G[No divisor found: prime]
+    E -->|Yes| I{n mod i equals 0?}
+    I -->|Yes| H
+    I -->|No| J[Increase i]
+    J --> E
 ```
 
 **Q2 — Fibonacci recursion**
