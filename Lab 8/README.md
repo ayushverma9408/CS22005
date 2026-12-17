@@ -15,6 +15,22 @@ python -m pip install scipy
 python "Lab 8/15-numerical-minimization.py"
 ```
 
+## Visual learning map
+
+The objective function forms a bowl-shaped surface. The optimizer searches for the lowest point, starting from an initial guess.
+
+```mermaid
+flowchart TD
+    A[Define objective function] --> B[Choose initial guess]
+    B --> C[Optimizer evaluates nearby candidates]
+    C --> D{Converged successfully?}
+    D -->|No| E[Continue or inspect failure]
+    E --> C
+    D -->|Yes| F[Read minimum point and function value]
+    F --> G[Check result and interpretation]
+```
+
+
 ## Understand the function
 
 The program minimizes:
