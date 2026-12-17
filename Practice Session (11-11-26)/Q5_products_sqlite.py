@@ -18,15 +18,6 @@ products = [
 categories = ["Stationery", "Electronics", "Accessories"]
 
 
-def category_report(con, category):
-    query = """
-        SELECT COUNT(*), COALESCE(SUM(price * quantity), 0)
-        FROM products
-        WHERE category = ?
-    """
-    return con.execute(query, (category,)).fetchone()
-
-
 with sqlite3.connect(DB_FILE) as con:
     # Reset only this exercise's dedicated practice table for repeatable output.
     con.execute("DROP TABLE IF EXISTS products")
@@ -46,6 +37,14 @@ with sqlite3.connect(DB_FILE) as con:
         products
     )
 
+    def category_report(category):
+        query = """
+            SELECT COUNT(*), COALESCE(SUM(price * quantity), 0)
+            FROM products
+            WHERE category = ?
+        """
+        return con.execute(query, (category,)).fetchone()
+
     # (a) Update the Mouse price.
     con.execute(
         "UPDATE products SET price = ? WHERE name = ?",
@@ -58,7 +57,7 @@ with sqlite3.connect(DB_FILE) as con:
     # (c) Print product count and total stock value for each category.
     print("Category reports:")
     for category in categories:
-        count, stock_value = category_report(con, category)
+        count, stock_value = category_report(category)
         print(f"{category}: {count} product(s), stock value = {stock_value:.2f}")
 
     # (d) Display the two most expensive products after the changes.
