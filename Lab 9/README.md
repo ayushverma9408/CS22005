@@ -29,6 +29,41 @@ The database files are created beside the Python scripts:
 
 **Important:** SQLite data remains saved after the program exits. Running a program again does not automatically clear the database. Q16 may report a duplicate roll number; Q17 will preserve earlier employee changes. Q18 inserts its four demonstration records only if the employee table is empty.
 
+## Visual learning map
+
+**Database structure:** each table stores records in rows. Primary keys identify rows uniquely.
+
+```mermaid
+erDiagram
+    STUDENTS {
+        int roll PK
+        string name
+        string dept
+        float cgpa
+    }
+    EMPLOYEES {
+        int eid PK
+        string name
+        string dept
+        float salary
+    }
+```
+
+**Q17 — CRUD operations:** all four actions operate on the employee table.
+
+```mermaid
+flowchart LR
+    A[User choice] --> B[Create: INSERT]
+    A --> C[Read: SELECT]
+    A --> D[Update: UPDATE]
+    A --> E[Delete: DELETE]
+    B --> F[(Employee table)]
+    C --> F
+    D --> F
+    E --> F
+```
+
+
 ## First understand the database vocabulary
 
 - **Database:** an organised collection of information.
