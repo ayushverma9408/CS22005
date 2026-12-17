@@ -1,5 +1,7 @@
 # Q6. Rainfall Charts (Matplotlib)
 
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 
 months = [
