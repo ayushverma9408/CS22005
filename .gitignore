@@ -20,3 +20,7 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Generated outputs from the standalone CTP practice session
+Practice Session (11-11-26)/products_practice.db
+Practice Session (11-11-26)/rainfall_charts.png
