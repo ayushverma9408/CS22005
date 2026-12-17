@@ -48,6 +48,30 @@ flowchart LR
 ```
 
 
+## Visual learning map
+
+**Q13 — Numerical calculus:** differentiation estimates the slope; integration estimates accumulated area.
+
+```mermaid
+flowchart TD
+    A[Function f x] --> B[Choose point or interval]
+    B --> C[Numerical differentiation]
+    C --> D[Approximate slope f prime x]
+    B --> E[Numerical integration]
+    E --> F[Approximate area under curve]
+```
+
+**Q14 — Curve fitting:** observed data points are used to estimate a polynomial that follows their trend.
+
+```mermaid
+flowchart LR
+    A[Observed x and y data] --> B[Choose polynomial degree]
+    B --> C[Fit coefficients]
+    C --> D[Calculate predicted y values]
+    D --> E[Plot data points and fitted curve]
+```
+
+
 ## Q13(a) — Numerical differentiation
 
 Differentiation measures the instantaneous rate of change of a function. For:
