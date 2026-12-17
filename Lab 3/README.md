@@ -10,6 +10,32 @@ This guide begins with the basic idea of a string and a text file. You will lear
 - How to open, read and append to text files.
 - How to validate data before calculating with it.
 
+## Visual learning map
+
+**Q5 — Frequency counting:** text is normalized, split into words, and counted.
+
+```mermaid
+flowchart LR
+    A[Input sentence] --> B[Normalize text]
+    B --> C[Split into words]
+    C --> D[Count words with Counter]
+    B --> E[Count non-whitespace characters]
+    D --> F[Display frequencies]
+    E --> F
+```
+
+**Q6 — File processing:** read student data, calculate results, and write a separate output file.
+
+```mermaid
+flowchart TD
+    A[students input file] --> B[Open and read lines]
+    B --> C[Split and validate fields]
+    C --> D[Calculate total and grade]
+    D --> E[Write results file]
+    E --> F[Close files automatically]
+```
+
+
 ---
 
 ## Q5 — Word and character frequency
