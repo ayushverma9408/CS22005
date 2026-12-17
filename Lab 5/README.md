@@ -2,6 +2,32 @@
 
 This guide explains the mathematics and Python syntax from the beginning. Q9 calculates summary statistics with and without NumPy. Q10 performs matrix operations with and without NumPy.
 
+## Visual learning map
+
+**Q9 — Descriptive statistics:** one dataset can be summarized using several different measures.
+
+```mermaid
+flowchart TD
+    A[Numeric dataset] --> B[Sort values]
+    B --> C[Mean and median]
+    B --> D[Minimum and maximum]
+    A --> E[Variance]
+    E --> F[Standard deviation]
+    C --> G[Summary report]
+    D --> G
+    F --> G
+```
+
+**Q10 — Matrix multiplication:** each output cell is the dot product of one row from A and one column from B.
+
+```mermaid
+flowchart LR
+    A[Matrix A: m by n] --> C[Multiply compatible row and column]
+    B[Matrix B: n by p] --> C
+    C --> D[Result matrix: m by p]
+```
+
+
 ## Q9 — Descriptive statistics
 
 ### 1. What are statistics?
