@@ -26,6 +26,32 @@ python "Lab 6/12-eigenvalues-eigenvectors.py"
 
 Enter a positive matrix size, then enter exactly that many numbers on each row.
 
+## Visual learning map
+
+**Q11 — Matrix properties:** the program reads a square matrix and computes its key properties.
+
+```mermaid
+flowchart TD
+    A[Enter square matrix] --> B[Determinant]
+    A --> C[Rank]
+    A --> D[Adjoint]
+    A --> E[Inverse]
+    E --> F{Determinant non-zero?}
+    F -->|Yes| G[Inverse exists]
+    F -->|No| H[No inverse]
+```
+
+**Q12 — Eigenvalues and eigenvectors:** an eigenvector keeps its direction after multiplication by A; it is only scaled by its eigenvalue.
+
+```mermaid
+flowchart LR
+    A[Matrix A] --> C[Find eigenvalue lambda]
+    B[Non-zero vector v] --> D[Check A times v]
+    C --> D
+    D --> E[If A v = lambda v, v is an eigenvector]
+```
+
+
 ## Q11 — Matrix properties
 
 A matrix is a rectangular arrangement of numbers. These programs work with square matrices (same number of rows and columns).
