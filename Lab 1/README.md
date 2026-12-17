@@ -11,6 +11,35 @@ This guide assumes you are starting from **zero Python knowledge**. Read the exp
 - Recursion: a function calling itself.
 - How to test boundary cases and understand time complexity.
 
+## Visual learning map
+
+These diagrams show the two main algorithms before you read the code.
+
+**Q1 — Factorial and prime test**
+
+```mermaid
+flowchart TD
+    A[Read integer n] --> B[Calculate factorial]
+    B --> C[Start divisor i = 2]
+    C --> D{i squared <= n?}
+    D -->|No| E[No divisor found: prime]
+    D -->|Yes| G{n mod i equals 0?}
+    G -->|Yes| H[Not prime]
+    G -->|No| I[Increase i]
+    I --> D
+```
+
+**Q2 — Fibonacci recursion**
+
+```mermaid
+flowchart TD
+    A[fib n] --> B{n is 0 or 1?}
+    B -->|Yes| C[Return n]
+    B -->|No| D[Return fib n-1 plus fib n-2]
+    D --> E[Combine the two smaller answers]
+```
+
+
 ---
 
 ## Q1 — Factorial and prime-number test
