@@ -20,7 +20,7 @@ CS22005/
 ├── Lab 10/                        # Q19–Q24: GUI, scraping, XML and Pandas
 ├── Lab 11/                        # Q25–Q28: data visualization
 ├── Lab 12/                        # Q29–Q31: Git and GitHub practicals
-├── CTP Practice Session (11-11-26)/ # Separate CTP practice: Q1–Q6
+├── Practice Session (11-11-26)/   # Separate CTP practice: Q1–Q6
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -42,7 +42,7 @@ CS22005/
 | Lab 10 | 19–24 | Tkinter, web scraping, CSV, XML and Pandas | [Lab 10](Lab%2010/README.md) |
 | Lab 11 | 25–28 | Matplotlib, Seaborn and Plotly | [Lab 11](Lab%2011/README.md) |
 | Lab 12 | 29–31 | Git repository, clone/branch/merge, fork and pull request | [Lab 12](Lab%2012/README.md) |
-| CTP Practice Session (11/11/26) | Q1–Q6 | Armstrong, palindromic primes, dictionaries, NumPy, SQLite and Matplotlib | [Practice guide](CTP%20Practice%20Session%20(11-11-26)/README.md) |
+| CTP Practice Session (11/11/26) | Q1–Q6 | Armstrong, palindromic primes, dictionaries, NumPy, SQLite and Matplotlib | [Practice guide](Practice%20Session%20(11-11-26)/README.md) |
 
 ## Setup
 
