@@ -85,7 +85,7 @@ Armstrong numbers from 1 to 10000:
 Total count: 16
 ```
 
-**Complexity:** For a number with \\(d\\) digits, the function takes \\(O(d)\\) time and \\(O(d)\\) extra space for the string. The range loop checks 10,000 values.
+**Complexity:** For a number with \(d\) digits, the function takes \(O(d)\) time and \(O(d)\) extra space for the string. The range loop checks 10,000 values.
 
 **Common mistakes**
 - Always raising digits to power 3. The question explicitly says to calculate the digit count.
@@ -124,7 +124,7 @@ flowchart TD
 
 1. `is_prime` immediately rejects values smaller than 2.
 2. It tests possible divisors from 2 while (i 	imes i le n). If a divisor is found, the number is not prime.
-3. Checking only up to the square root is sufficient: if \\(n=a\\times b\\), at least one factor cannot be greater than \\(\\sqrt{n}\\).
+3. Checking only up to the square root is sufficient: if \(n=a\\times b\), at least one factor cannot be greater than \(\sqrt{n}\).
 4. `is_palindrome` converts the number to text and compares it with its reverse, `text[::-1]`.
 5. The main loop visits `range(200)`, i.e. 0 through 199, and stores numbers for which both functions return `True`.
 
@@ -136,7 +136,7 @@ Palindromic primes below 200:
 Total count: 10
 ```
 
-**Complexity:** The primality test takes \\(O(\\sqrt{n})\\) time; palindrome checking takes \\(O(d)\\), where \\(d\\) is the number of digits.
+**Complexity:** The primality test takes \(O(\sqrt{n})\) time; palindrome checking takes \(O(d)\), where \(d\) is the number of digits.
 
 **Common mistakes**
 - Treating 1 as prime. It is not.
@@ -205,7 +205,7 @@ Words appearing exactly twice: quick, dog
 Longest word(s): thinking
 ```
 
-**Complexity:** If there are \\(N\\) words and \\(U\\) unique words, building the dictionary is \\(O(N)\\) expected time. The summary scans the (U) dictionary entries.
+**Complexity:** If there are \(N\) words and \(U\) unique words, building the dictionary is \(O(N)\) expected time. The summary scans the (U) dictionary entries.
 
 **Common mistakes**
 - Counting punctuation as part of a word.
@@ -223,17 +223,17 @@ This question has two parts.
 
 The supplied equations are:
 
-\\[
+\[
 x+y+z=6
-\\]
-\\[
+\]
+\[
 2y+5z=-4
-\\]
-\\[
+\]
+\[
 2x+5y-z=27
-\\]
+\]
 
-Write them as (A\mathbf{x}=\mathbf{b}), where:
+Write them as \(A\mathbf{x}=\mathbf{b}\), where:
 
 [
 A=\begin{bmatrix}1&1&1\\0&2&5\\2&5&-1\end{bmatrix},
@@ -279,20 +279,20 @@ Solution using np.linalg.solve:
 Both methods agree: True
 ```
 
-Thus \\(x=5,\\ y=3,\\ z=-2\\).
+Thus \(x=5,\\ y=3,\\ z=-2\).
 
 ## Q4(b) Student test scores
 
 Each **row** is one student; each **column** is one test.
 
-\\[
+\[
 M=\begin{bmatrix}
 72&65&80\\
 88&92&79\\
 55&60&48\\
 91&85&94
 \\end{bmatrix}
-\\]
+\]
 
 ### Understand NumPy axes
 
