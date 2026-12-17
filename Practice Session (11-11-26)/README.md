@@ -235,13 +235,13 @@ x+y+z=6
 
 Write them as \(A\mathbf{x}=\mathbf{b}\), where:
 
-[
+\[
 A=\begin{bmatrix}1&1&1\\0&2&5\\2&5&-1\end{bmatrix},
 \quad
 \mathbf{x}=\begin{bmatrix}x\\y\\z\end{bmatrix},
 \quad
 \mathbf{b}=\begin{bmatrix}6\\-4\\27\end{bmatrix}
-]
+\]
 
 ### Workflow
 
