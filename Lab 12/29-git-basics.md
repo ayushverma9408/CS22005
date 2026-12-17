@@ -57,6 +57,15 @@ git log --oneline --graph --all
 
 If your Git version does not support `git switch`, the older equivalent is `git checkout`. The `git branch -M main` command makes the initial branch name consistent for this exercise.
 
+If Git asks you to identify yourself before the first commit, configure a display name and an email address for your commits:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+Use an email address you are comfortable associating with your Git commits. You can omit `--global` to configure identity only for this repository.
+
 ## Expected learning
 
 - Git tracks snapshots of project files.
