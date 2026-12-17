@@ -368,7 +368,7 @@ flowchart TD
 
 ## Understanding category_report
 
-The function receives an open database connection and one category name. Its query filters with `WHERE category = ?`. The parameter is passed as a one-element tuple: `(category,)`. The query returns two values: the number of product rows and the sum of price multiplied by quantity. `COALESCE` makes an empty category report return 0 rather than SQL NULL.
+The function receives one category name. It uses the open SQLite connection and filters with `WHERE category = ?`. The parameter is passed as a one-element tuple: `(category,)`. The query returns two values: the number of product rows and the sum of price multiplied by quantity. `COALESCE` makes an empty category report return 0 rather than SQL NULL.
 
 ## Expected output after the update and deletion
 
