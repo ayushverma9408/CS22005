@@ -10,6 +10,34 @@ This guide starts with the basics. You do not need to know lists, tuples, dictio
 - How to add, find, display and delete records.
 - How set operations compare course enrolments.
 
+## Visual learning map
+
+**Q3 — Student register:** the outer list stores many student records; each record is a dictionary of labelled fields.
+
+```mermaid
+flowchart TD
+    A[Student records list] --> B[Student dictionary 1]
+    A --> C[Student dictionary 2]
+    A --> D[Student dictionary 3]
+    B --> E[Roll number]
+    B --> F[Name]
+    B --> G[Age]
+    B --> H[Branch]
+```
+
+**Q4 — Set operations:** compare the course collections of two students.
+
+```mermaid
+flowchart LR
+    A[Student A courses] --> U[Union: A or B]
+    B[Student B courses] --> U
+    A --> I[Intersection: common courses]
+    B --> I
+    A --> DA[Difference: A minus B]
+    B --> DB[Difference: B minus A]
+```
+
+
 ---
 
 ## Q3 — Student record management using a list of dictionaries
