@@ -1,7 +1,29 @@
 # Question 31 — Fork, Fix an Issue and Submit a Pull Request
 
 ## Aim
+
 Contribute to an existing GitHub project by creating a fork, making a change that addresses a reported issue, and submitting a pull request.
+
+## Understand the collaboration workflow
+
+```mermaid
+flowchart TD
+    A[Original project on GitHub] -->|Fork| B[Your GitHub copy]
+    B -->|Clone| C[Local copy]
+    A -->|Add as upstream remote| C
+    C --> D[Create feature branch]
+    D --> E[Fix issue and test]
+    E --> F[Commit changes]
+    F --> G[Push branch to your fork]
+    G --> H[Open pull request]
+    H --> I[Maintainer reviews changes]
+    I -->|Changes requested| E
+    I -->|Approved| J[Changes can be merged]
+    A --> K[Fetch upstream updates]
+    K --> L[Update your local main and fork]
+```
+
+A fork is a hosted copy under your account. A clone is the local copy on your computer. The pull request is the review proposal that connects your branch to the original project.
 
 ## Procedure
 
@@ -46,16 +68,26 @@ git merge upstream/main
 git push origin main
 ```
 
-Use the actual default branch name if it is not `main`. Review the changes before merging; a pull request is a proposal for review, not an automatic merge.
+Use the actual default branch name if it is not `main`. Review the changes before merging; a pull request is a proposal for review, not an automatic merge. If the upstream remote already exists, do not add it a second time; inspect it with `git remote -v`.
 
 ## Expected learning
+
 - A **fork** is your GitHub-hosted copy of another repository.
 - `origin` usually refers to your fork; `upstream` refers to the original repository.
 - An **issue** tracks a bug, task or proposed improvement.
 - A **pull request** proposes changes for review and integration.
 - Synchronizing a fork keeps it aligned with the original repository.
 
+## Common mistakes
+
+- Cloning the original repository instead of your fork when you do not have write access.
+- Forgetting to add the original repository as `upstream`.
+- Committing directly to the main branch rather than a feature branch.
+- Opening a pull request with the wrong base repository or branch.
+- Assuming a pull request is merged as soon as it is opened.
+
 ## Viva questions
+
 1. What is the difference between cloning and forking?
 2. What are `origin` and `upstream`?
 3. What is a GitHub issue?
