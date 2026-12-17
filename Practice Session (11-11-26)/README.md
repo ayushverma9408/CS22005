@@ -136,7 +136,7 @@ Palindromic primes below 200:
 Total count: 10
 ```
 
-**Complexity:** The primality test takes (O(sqrt n)) time; palindrome checking takes (O(d)), where (d) is the number of digits.
+**Complexity:** The primality test takes \\(O(\\sqrt{n})\\) time; palindrome checking takes \\(O(d)\\), where \\(d\\) is the number of digits.
 
 **Common mistakes**
 - Treating 1 as prime. It is not.
@@ -223,15 +223,15 @@ This question has two parts.
 
 The supplied equations are:
 
-[
+\\[
 x+y+z=6
-]
-[
+\\]
+\\[
 2y+5z=-4
-]
-[
+\\]
+\\[
 2x+5y-z=27
-]
+\\]
 
 Write them as (A\mathbf{x}=\mathbf{b}), where:
 
@@ -285,14 +285,14 @@ Thus \\(x=5,\\ y=3,\\ z=-2\\).
 
 Each **row** is one student; each **column** is one test.
 
-[
+\\[
 M=\begin{bmatrix}
 72&65&80\\
 88&92&79\\
 55&60&48\\
 91&85&94
-\end{bmatrix}
-]
+\\end{bmatrix}
+\\]
 
 ### Understand NumPy axes
 
