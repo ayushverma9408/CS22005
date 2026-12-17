@@ -50,6 +50,30 @@ Q19 opens a desktop window. Q20 and Q21 need an internet connection. Q22 reads t
 
 ---
 
+## Visual learning map
+
+Lab 10 combines several independent workflows. Follow the path for the question you are studying.
+
+```mermaid
+flowchart TD
+    A[Q19: Tkinter window] --> B[User clicks button]
+    B --> C[Python callback]
+    C --> D[(SQLite database)]
+    E[Q20-Q21: Website URL] --> F[Requests downloads HTML]
+    F --> G[BeautifulSoup parses HTML]
+    G --> H[Extract headlines or book details]
+    H --> I[Display results or save CSV]
+    J[Q22: Existing XML] --> K[ElementTree parses]
+    K --> L[Read student elements]
+    M[Q23: Python data] --> N[ElementTree builds XML]
+    N --> O[Write XML file]
+    P[Q24: Raw table] --> Q[Pandas DataFrame]
+    Q --> R[Fill missing values]
+    R --> S[Remove duplicates]
+    S --> T[Cleaned dataset]
+```
+
+
 ## Q19 — Library Management System using Tkinter and SQLite
 
 ### What are Tkinter and GUI?
