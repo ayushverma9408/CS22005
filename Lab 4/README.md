@@ -2,6 +2,34 @@
 
 This guide introduces the ideas from the beginning. Q7 teaches how Python models real-world things using classes. Q8 teaches how NumPy stores and calculates tables of marks efficiently.
 
+## Visual learning map
+
+**Q7 — Object-oriented design:** specialized library items inherit common features from a parent class.
+
+```mermaid
+flowchart TD
+    A[LibraryItem parent class] --> B[Book]
+    A --> C[Magazine]
+    A --> D[Journal]
+    A --> E[Shared issue and return behaviour]
+    B --> F[Book-specific details]
+    C --> G[Magazine-specific details]
+    D --> H[Journal-specific details]
+```
+
+**Q8 — NumPy marks analysis:** rows represent students and columns represent subjects.
+
+```mermaid
+flowchart LR
+    A[Marks as 2D NumPy array] --> B[Sum each row]
+    B --> C[Student totals]
+    A --> D[Mean each row]
+    D --> E[Student averages]
+    A --> F[Compare selected columns]
+    F --> G[Percentage improvement]
+```
+
+
 ## Q7 — Library management using classes, inheritance and polymorphism
 
 ### 1. What problem are we solving?
