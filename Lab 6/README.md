@@ -61,7 +61,7 @@ A matrix is a rectangular arrangement of numbers. These programs work with squar
 - **Minor:** determinant left after deleting one row and one column.
 - **Cofactor:** the minor multiplied by the sign $(-1)^{i+j}$.
 - **Adjoint/adjugate:** transpose of the cofactor matrix.
-- **Inverse:** matrix (A^{-1}) satisfying (AA^{-1}=I).
+- **Inverse:** matrix $A^{-1}$ satisfying $AA^{-1}=I$.
 
 A matrix has an inverse exactly when it is non-singular (equivalently, its determinant is non-zero or its rank is full). The program checks rank before attempting the inverse. The adjugate is also calculated for singular matrices.
 
@@ -81,7 +81,7 @@ The determinant is $1\cdot4-2\cdot3=-2$, and the adjugate is:
 
 ## Q12 — Eigenvalues and eigenvectors
 
-An eigenvalue (lambda) and its non-zero eigenvector (v) satisfy:
+An eigenvalue $\lambda$ and its non-zero eigenvector $v$ satisfy:
 
 $$
 Av=\lambda v
@@ -99,7 +99,13 @@ The final check in the program verifies the equivalent matrix relation $AV=VD$, 
 
 ## Dry run idea
 
-For (A=\begin{bmatrix}2&0\\0&3\end{bmatrix}), the eigenvalues are 2 and 3. The corresponding eigenvectors point along the two coordinate axes. Substituting either pair into (Av=\lambda v) verifies the definition.
+For the diagonal matrix
+
+$$
+A=\begin{bmatrix}2&0\\0&3\end{bmatrix}
+$$
+
+The eigenvalues are 2 and 3. The corresponding eigenvectors point along the two coordinate axes. Substituting either pair into $Av=\lambda v$ verifies the definition.
 
 ## Common mistakes
 
