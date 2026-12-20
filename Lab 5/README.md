@@ -45,11 +45,11 @@ The same five statistics are calculated for each dataset.
 
 Add all values and divide by how many values there are.
 
-$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i$
+$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i$$
 
 Example: values 2, 4, 6.
 
-$\bar{x}=\frac{2+4+6}{3}=4.$
+$$\bar{x}=\frac{2+4+6}{3}=4.$$
 
 In manual Python:
 ~~~python
@@ -98,9 +98,9 @@ These measure how spread out the values are.
 
 For population data:
 
-$\sigma^2=\frac{1}{n}\sum_{i=1}^{n}(x_i-\mu)^2$
+$$\sigma^2=\frac{1}{n}\sum_{i=1}^{n}(x_i-\mu)^2$$
 
-$\sigma=\sqrt{\sigma^2}$
+$$\sigma=\sqrt{\sigma^2}$$
 
 The manual program uses variance **n** in the denominator. NumPy's default np.std() also uses population standard deviation (ddof=0).
 
