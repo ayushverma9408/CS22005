@@ -39,7 +39,7 @@ $$
 f(x,y)=(x-2)^2+(y-2)^2
 $$
 
-Each squared term is non-negative. Both become zero at (x=2) and (y=2). Therefore:
+Each squared term is non-negative. Both become zero at $x=2$ and $y=2$. Therefore:
 
 $$
 f(2,2)=0
@@ -65,7 +65,7 @@ Always inspect `result.success` and `result.message`; do not assume every optimi
 - **Global minimum:** smallest value over the entire allowed domain.
 - **Constraint:** restriction on the values variables may take.
 
-An optimizer can find a local minimum rather than a global one for complicated functions. The present function is a simple convex quadratic, so its global minimum is easy to verify mathematically.
+An optimizer can find a local minimum rather than a global one for complicated functions. The present function is a simple convex quadratic, so its global minimum at $(2,2)$ is easy to verify mathematically.
 
 ## Common mistakes
 
