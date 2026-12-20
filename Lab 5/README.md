@@ -45,11 +45,11 @@ The same five statistics are calculated for each dataset.
 
 Add all values and divide by how many values there are.
 
-**Mean = sum of values / number of values**
+$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i$
 
 Example: values 2, 4, 6.
 
-Mean = (2 + 4 + 6) / 3 = 4.
+$\bar{x}=\frac{2+4+6}{3}=4.$
 
 In manual Python:
 ~~~python
@@ -76,7 +76,7 @@ Example with an odd count:
 
 Example with an even count:
 - Sorted data: 2, 4, 8, 10
-- Median = (4 + 8) / 2 = 6.
+- $\operatorname{Median}=\frac{4+8}{2}=6.$
 
 That is why the manual program checks n % 2:
 - remainder 1 means odd count; choose the middle element.
@@ -98,13 +98,15 @@ These measure how spread out the values are.
 
 For population data:
 
-**Population variance = sum((x − mean)²) / n**
+$\sigma^2=\frac{1}{n}\sum_{i=1}^{n}(x_i-\mu)^2$
 
-**Population standard deviation = √variance**
+$\sigma=\sqrt{\sigma^2}$
 
 The manual program uses variance **n** in the denominator. NumPy's default np.std() also uses population standard deviation (ddof=0).
 
-Sample standard deviation is different: it divides by n−1. Do not confuse the two formulas.
+Sample variance is different: it divides by $n-1$ instead of $n$:
+
+$s^2=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2$ Do not confuse the two formulas.
 
 ### 5. Minimum and maximum
 
@@ -126,9 +128,9 @@ Both programs use the same input datasets and population standard deviation, so 
 
 ### 7. Complexity
 
-- Mean, standard deviation, minimum and maximum: O(n).
-- Median in the manual implementation: O(n log n), because sorting is used.
-- The programs need O(n) storage for the dataset/ordered copy.
+- Mean, standard deviation, minimum and maximum: $O(n)$.
+- Median in the manual implementation: $O(n\log n)$, because sorting is used.
+- The programs need $O(n)$ storage for the dataset/ordered copy.
 
 ---
 
@@ -174,9 +176,9 @@ NumPy can do the same operation directly with a + b and a - b.
 
 ### 3. Matrix multiplication
 
-For A of order r × k and B of order k × c, multiplication is possible because the number of columns in A equals the number of rows in B.
+For $A$ of order $r\times k$ and $B$ of order $k\times c$, multiplication is possible because the number of columns in $A$ equals the number of rows in $B$.
 
-The resulting matrix has order r × c.
+The resulting matrix has order $r\times c$.
 
 Each result cell is calculated by multiplying one row of A with one column of B and adding the products.
 
@@ -190,7 +192,7 @@ A × B = 19 22
         43 50
 ~~~
 
-Top-left cell = 1×5 + 2×7 = 19.
+Top-left cell: $1\times5+2\times7=19$.
 
 The manual implementation uses three loops:
 1. choose a row of A,
@@ -211,7 +213,7 @@ A = 1  2  3       A transpose = 1  4
 
 In NumPy, a.T gives the transpose. In the manual version, the program constructs each new row from one old column.
 
-A matrix of order r × c becomes c × r after transposition.
+A matrix of order $r\times c$ becomes $c\times r$ after transposition.
 
 ### 5. NumPy and manual versions
 
@@ -224,9 +226,9 @@ The mathematical dimension rules are identical in both versions.
 ### 6. Complexity
 
 For A (r × k) and B (k × c):
-- Addition/subtraction: O(rc), when dimensions match.
-- Transpose: O(rc) for an r × c matrix.
-- Multiplication: O(rkc) using the standard three-loop algorithm.
+- Addition/subtraction: $O(rc)$, when dimensions match.
+- Transpose: $O(rc)$ for an $r\times c$ matrix.
+- Multiplication: $O(rkc)$ using the standard three-loop algorithm.
 
 ### 7. Common mistakes
 
