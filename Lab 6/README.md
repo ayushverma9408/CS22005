@@ -117,7 +117,7 @@ The eigenvalues are 2 and 3. The corresponding eigenvectors point along the two 
 
 ## Complexity
 
-For an (n\times n) dense matrix, determinant, inverse, rank and general eigenvalue calculations are typically cubic-time operations, $O(n^3)$. The cofactor-based adjugate shown here computes many ((n-1)\times(n-1)) determinants and is more expensive for large matrices; it is intended for learning the definition.
+For an $n\times n$ dense matrix, determinant, inverse, rank and general eigenvalue calculations are typically cubic-time operations, $O(n^3)$. The cofactor-based adjugate shown here computes many $(n-1)\times(n-1)$ determinants and is more expensive for large matrices; it is intended for learning the definition.
 
 ## Viva questions
 
