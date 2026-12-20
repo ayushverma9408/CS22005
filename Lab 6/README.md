@@ -59,7 +59,7 @@ A matrix is a rectangular arrangement of numbers. These programs work with squar
 - **Determinant:** a scalar value associated with a square matrix.
 - **Rank:** number of linearly independent rows or columns.
 - **Minor:** determinant left after deleting one row and one column.
-- **Cofactor:** the minor multiplied by the sign `(-1)^(i+j)`.
+- **Cofactor:** the minor multiplied by the sign $(-1)^{i+j}$.
 - **Adjoint/adjugate:** transpose of the cofactor matrix.
 - **Inverse:** matrix (A^{-1}) satisfying (AA^{-1}=I).
 
@@ -72,7 +72,7 @@ A = [1  2]
     [3  4]
 ```
 
-The determinant is (1(4)-2(3)=-2), and the adjugate is:
+The determinant is $1\cdot4-2\cdot3=-2$, and the adjugate is:
 
 ```text
 [ 4  -2]
@@ -93,9 +93,9 @@ $$
 \det(A-\lambda I)=0
 $$
 
-NumPy's `np.linalg.eig(A)` returns the eigenvalues and eigenvectors. Eigenvectors are stored as **columns**: column (i) corresponds to eigenvalue (i). Their scale and sign are not unique.
+NumPy's `np.linalg.eig(A)` returns the eigenvalues and eigenvectors. Eigenvectors are stored as **columns**: column $i$ corresponds to eigenvalue $i$. Their scale and sign are not unique.
 
-The final check in the program verifies the equivalent matrix relation (AV=VD), within floating-point tolerance.
+The final check in the program verifies the equivalent matrix relation $AV=VD$, within floating-point tolerance.
 
 ## Dry run idea
 
