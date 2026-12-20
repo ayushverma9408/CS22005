@@ -129,7 +129,7 @@ x = [1, 2, 3, 4, 5, 6]
 y = [6, 17, 34, 57, 86, 121]
 ```
 
-These points lie exactly on (y=3x^2+2x+1). `curve_fit` estimates the coefficients (a,b,c). The program then draws the original points and fitted curve, and calculates RMSE (root mean square error):
+These points lie exactly on $y=3x^2+2x+1$. `curve_fit` estimates the coefficients $a,b,c$. The program then draws the original points and fitted curve, and calculates RMSE (root mean square error):
 
 $$
 RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}
